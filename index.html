@@ -18,6 +18,7 @@
 <style>
 :root{color-scheme:light;--cream:#fbf6f1;--blush:#f8e1ea;--pink:#f2bcd2;--mag:#c2287f;--wine:#7d1f52;--ink:#2b1d22;--mut:#8b7b80;--line:#ecdfe4;--card:#fff;--sage:#3f7d5c;--sand:#f1e8e2}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--cream);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.05}
@@ -315,7 +316,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <a class="card todo" href="#diario"><span class="t" style="background:var(--blush);color:var(--mag)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><b>Diário</b><small>O que ficou de hoje?</small></a>
 <a class="card todo" href="#ler"><span class="t" style="background:#efe6f6;color:#7d4fa3"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></span><b>10 páginas</b><small>do livro do mês</small></a>
 <a class="card todo" href="#arte"><span class="t" style="background:#e6f0ea;color:var(--sage)"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span><b>Colorir</b><small>Tem mandala nova</small></a>
-<a class="card todo" href="#loja"><span class="t" style="background:#fde3d6;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg></span><b>Loja</b><small>Diários e planners</small></a>
+
 </div>
 <div class="sec" style="margin-top:14px"><h2>Sua <em>semana</em></h2><span class="mono" id="mes"></span></div>
 <div class="week" id="hweek"></div>
@@ -384,7 +385,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <div class="card ask"><div class="mono" style="color:#a8603a">pergunta da semana</div><h3 style="font-size:22px;margin-top:8px;line-height:1.2">Qual foi a melhor parte do seu dia até agora?</h3>
 <div class="row" style="justify-content:space-between;margin-top:14px"><span style="font-size:12.5px;color:var(--mut)">86 respostas</span><a class="oval" href="#comunidade" id="resp">responder</a></div></div>
 <div class="sec"><h2>Rodas</h2></div>
-<div class="rodas"><a class="roda" href="#comunidade"><span style="background:#efe6f6">📖</span><b>Leitura</b></a><a class="roda" href="#comunidade"><span style="background:var(--blush)">🕯️</span><b>Burnout</b></a><a class="roda" href="#comunidade"><span style="background:#fde3d6">🌸</span><b>Endo</b></a><a class="roda" href="#comunidade"><span style="background:#e6f0ea">🌿</span><b>Movimento</b></a><a class="roda" href="#comunidade"><span style="background:#fff3d9">🏡</span><b>Casa</b></a></div>
+<div class="rodas"><a class="roda" href="#comunidade"><span style="background:#efe6f6">📖</span><b>Leitura</b></a><a class="roda" href="#comunidade"><span style="background:#e6f0ea">🌿</span><b>Movimento</b></a><a class="roda" href="#comunidade"><span style="background:#fff3d9">🏡</span><b>Casa</b></a></div>
 <div class="card" style="margin-top:18px"><div class="mono">desafio de dezembro</div><h3 style="font-size:22px;margin-top:6px">20 almoços <em>sem tela</em></h3><div class="bar"><i style="width:55%"></i></div><div class="mono" style="margin-top:8px;font-size:9.5px">dia 11 de 20 · 186 participando</div></div>
 </div><div>
 <div class="sec" style="margin-top:6px"><h2>Conversa</h2></div>
@@ -402,7 +403,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <div data-pane="colorir" style="margin-top:16px">
 <div class="dk2"><div class="card" style="padding:14px"><div id="mandala"></div>
 <div class="row" style="justify-content:space-between;margin-top:12px"><div class="pal" id="pal"></div><div class="row"><button class="mono" id="cundo">desfazer</button><button class="mono" id="cclr">limpar</button></div></div></div>
-<div><div class="sec" style="margin-top:6px"><h2>Para <em>imprimir</em></h2><a href="#loja">loja</a></div><div class="card" id="prints"></div></div></div>
+<div><div class="sec" style="margin-top:6px"><h2>Para <em>imprimir</em></h2></div><div class="card" id="prints"></div></div></div>
 </div>
 
 <div data-pane="desenhar" style="margin-top:16px" hidden>
@@ -503,7 +504,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <a href="#habitos"><span class="t" style="background:#fff3d9;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><b>Hábitos</b><small>Pra marcar todo dia</small></a>
 <a href="#lista"><span class="t" style="background:#fde3d6;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><b>Lista</b><small>Tarefas do dia a dia</small></a>
 <a href="#diario"><span class="t" style="background:#f8e1ea;color:var(--mag)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><b>Diário</b><small>Só você lê</small></a>
-<a href="#loja"><span class="t" style="background:#fff8f1;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg></span><b>Loja</b><small>Diários e planners</small></a>
+
 <a href="#planos" style="grid-column:1/-1;background:var(--ink);color:#fff"><span class="mono" style="color:#e9a9c6">turma fundadora</span><b style="color:#fff">Planos e <em style="color:#f2a3c6">assinatura</em></b><small style="color:#cbbcc1">R$ 29 por mês para as primeiras 50</small></a>
 </div>
 </section>
@@ -547,13 +548,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <p class="note">Cancele quando quiser. O seu fluxo criativo é um espaço de apoio e troca e não substitui acompanhamento profissional.</p>
 </section>
 
-<!-- LOJA -->
-<section class="view" id="v-loja">
-<div class="mono">pra criar em casa</div>
-<h1 class="h1">A <em>lojinha</em></h1>
-<div class="card" id="shop" style="margin-top:20px"></div>
-<p class="note">Produtos e preços de exemplo.</p>
-</section>
+
 
 </main>
 <nav id="nav" aria-label="Abas"></nav>
@@ -666,8 +661,6 @@ const drawPlans=()=>{$('#plans').innerHTML=plans.map(p=>`<div class="card plan${
 $('#ptog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;pick($('#ptog'),b);drawPlans()});
 $('#plans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#pmsg').textContent='Você escolheu o plano '+b.dataset.n+' ('+(per==='m'?'mensal':'anual')+'). Aqui abriria o pagamento seguro.'});
 
-// loja
-$('#shop').innerHTML=[['Diário de 30 dias sem meta','PDF para imprimir','R$ 19','var(--blush)'],['Livro de colorir: flores e café','24 desenhos','R$ 24','linear-gradient(160deg,#f2bcd2,#c2287f)'],['Planner gentil 2027','digital e impresso','R$ 37','var(--ink)'],['Kit papelaria','impresso · em breve','R$ 89','#fde3d6']].map(p=>`<div class="item"><span class="th" style="background:${p[3]}"></span><span><b>${p[0]}</b><small>${p[1]}</small></span><b style="font:400 18px Fraunces,serif;color:var(--mag)">${p[2]}</b></div>`).join('');
 // meu fluxo
 const DAY=864e5,iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 const midnight=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
@@ -777,7 +770,7 @@ show();
 <div class="mono">sua conta</div><h2 style="font-size:28px;margin-top:6px">Oi, <em id="mn-n"></em></h2>
 <div style="display:grid;gap:8px;margin-top:18px"><a class="btn m" href="#painel" id="mn-p" hidden>Painel do Entre nós</a><a class="btn s" href="#planos">Planos</a><button class="btn s" id="mn-out">Sair</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="conta.js?v=2"></script>
+<script src="conta.js?v=3"></script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>

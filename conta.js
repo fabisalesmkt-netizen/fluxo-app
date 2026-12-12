@@ -6,12 +6,14 @@ const SB_KEY = 'sb_publishable_dh_Zn_QwP7ztzHDUfaKiAQ_ZICx17nW';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const TEMAS = ['Burnout', 'Ansiedade', 'Endometriose', 'Rotina', 'Casa', 'Leituras'];
-const BG = { Burnout: 'radial-gradient(circle at 30% 30%,#fbd3e2,#e57fab 70%,#c2287f)', Ansiedade: '#efe6f6', Endometriose: '#fde3d6', Rotina: '#e6f0ea', Casa: '#fff3d9', Leituras: '#f1e8e2' };
+const temas = () => [...new Set(posts.filter(p => p.publicado && p.tema).map(p => p.tema))];
+const PAL = ['radial-gradient(circle at 30% 30%,#fbd3e2,#e57fab 70%,#c2287f)', '#efe6f6', '#fde3d6', '#e6f0ea', '#fff3d9', '#f1e8e2'];
+const bgOf = t => PAL[[...(t || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % PAL.length];
+const BG_OLD = { Burnout: 'radial-gradient(circle at 30% 30%,#fbd3e2,#e57fab 70%,#c2287f)', Ansiedade: '#efe6f6', Endometriose: '#fde3d6', Rotina: '#e6f0ea', Casa: '#fff3d9', Leituras: '#f1e8e2' };
 const fmtD = d => d ? new Date(d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '') : '';
 const plain = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const mins = h => Math.max(1, Math.round(plain(h).split(' ').length / 200));
-const cover = (p, cls = '') => p.capa_url ? `background:url('${encodeURI(p.capa_url)}') center/cover` : `background:${BG[p.tema] || BG.Rotina}`;
+const cover = (p, cls = '') => p.capa_url ? `background:url('${encodeURI(p.capa_url)}') center/cover` : `background:${bgOf(p.tema)}`;
 
 const lock = on => { document.body.classList.toggle('locked', on); $('#gate').hidden = !on; };
 if (!window.supabase) {
@@ -127,16 +129,17 @@ async function loadPosts() {
 const pub = () => posts.filter(p => p.publicado);
 
 function drawList() {
-  $('#bcats').innerHTML = ['Tudo', ...TEMAS].map(c => `<button class="chip${c === cat ? ' on' : ''}">${c}</button>`).join('');
+  const ts = temas(); if (!ts.includes(cat)) cat = 'Tudo';
+  $('#bcats').innerHTML = ts.length > 1 ? ['Tudo', ...ts].map(c => `<button class="chip${c === cat ? ' on' : ''}">${esc(c)}</button>`).join('') : '';
   const l = pub().filter(p => cat === 'Tudo' || p.tema === cat), f = l[0];
   const fe = $('#bfeat');
   fe.hidden = !f;
   if (f) {
     fe.dataset.id = f.id;
     fe.style.cssText = f.capa_url ? `background:url('${encodeURI(f.capa_url)}') center/cover` : '';
-    fe.innerHTML = `<div class="ov"><div class="mono" style="color:#fff">${esc(f.tema)} · ${mins(f.corpo)} min · ${fmtD(f.publicado_em)}</div><h2>${esc(f.titulo)}</h2></div>`;
+    fe.innerHTML = `<div class="ov"><div class="mono" style="color:#fff">${f.tema ? esc(f.tema) + ' · ' : ''}${mins(f.corpo)} min · ${fmtD(f.publicado_em)}</div><h2>${esc(f.titulo)}</h2></div>`;
   }
-  $('#blist').innerHTML = l.slice(1).map(p => `<button class="bp" data-id="${p.id}"><span class="im" style="${cover(p)}"></span><span><span class="mono" style="font-size:9.5px">${esc(p.tema)} · ${mins(p.corpo)} min</span><h3>${esc(p.titulo)}</h3><span class="mono" style="font-size:9.5px;display:block;margin-top:4px">♡ ${likes[p.id] || 0}</span></span></button>`).join('')
+  $('#blist').innerHTML = l.slice(1).map(p => `<button class="bp" data-id="${p.id}"><span class="im" style="${cover(p)}"></span><span><span class="mono" style="font-size:9.5px">${p.tema ? esc(p.tema) + ' · ' : ''}${mins(p.corpo)} min</span><h3>${esc(p.titulo)}</h3><span class="mono" style="font-size:9.5px;display:block;margin-top:4px">♡ ${likes[p.id] || 0}</span></span></button>`).join('')
     || (f ? '' : `<div class="card" style="margin-top:18px;text-align:center"><div class="mono">em breve</div><h3 style="font-size:22px;margin-top:8px">O primeiro texto <em>está chegando</em></h3>${admin ? '<a class="btn m" href="#painel" style="margin-top:14px">Escrever agora</a>' : ''}</div>`);
   const pb = $('#blog-painel'); if (pb) pb.hidden = !admin;
 }
@@ -147,7 +150,7 @@ $('#bfeat').addEventListener('click', e => { e.stopImmediatePropagation(); openP
 function drawHome() {
   const h = $('#homeblog'); if (!h) return;
   const l = pub().slice(0, 2);
-  h.innerHTML = l.length ? l.map(p => `<button class="card post" data-id="${p.id}"><span class="im" style="${cover(p)}"></span><span><span class="chip" style="padding:4px 9px">${esc(p.tema)}</span><h3>${esc(p.titulo)}</h3><span class="mono" style="display:block;margin-top:6px;font-size:9.5px">${mins(p.corpo)} min de leitura</span></span></button>`).join('')
+  h.innerHTML = l.length ? l.map(p => `<button class="card post" data-id="${p.id}"><span class="im" style="${cover(p)}"></span><span>${p.tema ? `<span class="chip" style="padding:4px 9px">${esc(p.tema)}</span>` : ''}<h3>${esc(p.titulo)}</h3><span class="mono" style="display:block;margin-top:6px;font-size:9.5px">${mins(p.corpo)} min de leitura</span></span></button>`).join('')
     : '<div class="card"><p class="note" style="margin:0">O primeiro texto do Entre nós está chegando.</p></div>';
 }
 $('#homeblog')?.addEventListener('click', e => { const b = e.target.closest('.post'); if (!b) return; e.stopImmediatePropagation(); location.hash = 'blog'; setTimeout(() => openPost(b.dataset.id), 40); }, true);
@@ -158,7 +161,7 @@ async function openPost(id, keepScroll) {
   $('#blogbody').hidden = true; $('#bcats').hidden = true;
   const a = $('#article'); a.hidden = false;
   a.innerHTML = `${p.capa_url ? `<img class="capa" src="${esc(p.capa_url)}" alt="">` : ''}
-  <div class="mono">${esc(p.tema)} · ${mins(p.corpo)} min de leitura · ${fmtD(p.publicado_em)}</div>
+  <div class="mono">${p.tema ? esc(p.tema) + ' · ' : ''}${mins(p.corpo)} min de leitura · ${fmtD(p.publicado_em)}</div>
   <h2>${esc(p.titulo)}</h2>
   <div class="corpo">${clean(p.corpo)}</div>
   <div class="row" style="justify-content:space-between;margin-top:18px;border-top:1px solid var(--line);padding-top:14px">
@@ -212,14 +215,14 @@ function drawPanel() {
   if (editing) return drawEditor();
   $('#pn-body').innerHTML = `<div class="row" style="justify-content:space-between"><span class="mono">${posts.length} ${posts.length === 1 ? 'texto' : 'textos'}</span><button class="btn m" id="pn-new">+ Novo texto</button></div>
   <div class="card" style="margin-top:14px">${posts.map(p => `<div class="item"><span class="th" style="${cover(p)}"></span><span><b>${esc(p.titulo)}</b><small>${p.publicado ? 'publicado em ' + fmtD(p.publicado_em) : 'rascunho · salvo em ' + fmtD(p.atualizado_em)} · ♡ ${likes[p.id] || 0}</small></span><button class="mono" data-ed="${p.id}">editar</button></div>`).join('') || '<p class="note" style="margin:0">Nenhum texto ainda. Clica em "Novo texto" para começar.</p>'}</div>`;
-  $('#pn-new').onclick = () => { editing = { id: null, titulo: '', tema: TEMAS[0], capa_url: null, corpo: '', publicado: false }; drawEditor(); };
+  $('#pn-new').onclick = () => { editing = { id: null, titulo: '', tema: '', capa_url: null, corpo: '', publicado: false }; drawEditor(); };
   $$('[data-ed]').forEach(b => b.onclick = () => { editing = posts.find(p => p.id === b.dataset.ed); drawEditor(); });
 }
 function drawEditor() {
   const p = editing; capa = p.capa_url;
   $('#pn-body').innerHTML = `<div class="card">
   <input id="ed-t" class="ed-title" placeholder="Título do texto" value="${esc(p.titulo)}" maxlength="200">
-  <div class="row" style="margin-top:12px"><span class="mono">tema</span><select id="ed-tema" class="ed-sel">${TEMAS.map(t => `<option${t === p.tema ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+  <div class="row" style="margin-top:12px"><span class="mono">tema (opcional)</span><input id="ed-tema" class="ed-sel" list="ed-temas" maxlength="40" placeholder="escreva ou escolha" value="${esc(p.tema)}"><datalist id="ed-temas">${[...new Set(posts.map(x => x.tema).filter(Boolean))].map(t => `<option value="${esc(t)}">`).join('')}</datalist></div>
   <div class="ed-capa" id="ed-capa">${capa ? `<img src="${esc(capa)}" alt="">` : '<span>Imagem ou gif do topo<br><small>JPG, PNG, WEBP ou GIF até 8 MB</small></span>'}</div>
   <div class="row" style="margin-top:8px"><label class="btn s" style="cursor:pointer">Escolher imagem<input type="file" id="ed-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>${capa ? '<button class="mono" id="ed-rm">tirar imagem</button>' : ''}<span class="mono" id="ed-up"></span></div>
   <div class="ed-bar" id="ed-bar"><button data-c="bold" title="Negrito"><b>B</b></button><button data-c="italic" title="Itálico"><i>I</i></button><button data-c="h2" title="Subtítulo">T</button><button data-c="insertUnorderedList" title="Lista">• lista</button><button data-c="insertOrderedList" title="Lista numerada">1. lista</button><button data-c="quote" title="Citação">“ ”</button><button data-c="link" title="Link">link</button></div>
@@ -242,11 +245,11 @@ function drawEditor() {
     const path = `capas/${crypto.randomUUID()}.${ext}`;
     const r = await sb.storage.from('blog').upload(path, f, { cacheControl: '31536000', contentType: f.type });
     if (r.error) return $('#ed-up').textContent = 'não deu para enviar: ' + r.error.message;
-    editing.titulo = $('#ed-t').value; editing.tema = $('#ed-tema').value; editing.corpo = $('#ed-c').innerHTML;
+    editing.titulo = $('#ed-t').value; editing.tema = $('#ed-tema').value.trim(); editing.corpo = $('#ed-c').innerHTML;
     editing.capa_url = sb.storage.from('blog').getPublicUrl(path).data.publicUrl;
     drawEditor();
   };
-  if ($('#ed-rm')) $('#ed-rm').onclick = () => { editing.titulo = $('#ed-t').value; editing.tema = $('#ed-tema').value; editing.corpo = $('#ed-c').innerHTML; editing.capa_url = null; drawEditor(); };
+  if ($('#ed-rm')) $('#ed-rm').onclick = () => { editing.titulo = $('#ed-t').value; editing.tema = $('#ed-tema').value.trim(); editing.corpo = $('#ed-c').innerHTML; editing.capa_url = null; drawEditor(); };
   $('#ed-back').onclick = () => { editing = null; drawPanel(); };
   $('#ed-pub').onclick = () => save(true);
   $('#ed-dr').onclick = () => save(false);
@@ -260,7 +263,7 @@ async function save(publicar) {
   if (!t) return $('#ed-msg').textContent = 'Falta o título.';
   if (publicar && !plain(corpo)) return $('#ed-msg').textContent = 'Falta o texto.';
   const now = new Date().toISOString(), p = editing;
-  const row = { titulo: t, tema: $('#ed-tema').value, capa_url: p.capa_url, corpo, publicado: publicar, atualizado_em: now, publicado_em: publicar ? (p.publicado_em || now) : p.publicado_em };
+  const row = { titulo: t, tema: $('#ed-tema').value.trim(), capa_url: p.capa_url, corpo, publicado: publicar, atualizado_em: now, publicado_em: publicar ? (p.publicado_em || now) : p.publicado_em };
   $('#ed-msg').textContent = 'salvando...';
   const r = p.id ? await sb.from('posts').update(row).eq('id', p.id).select().single() : await sb.from('posts').insert(row).select().single();
   if (r.error) return $('#ed-msg').textContent = 'não salvou: ' + r.error.message;
