@@ -76,9 +76,9 @@ main{padding:8px 22px 130px}
 .seg button.on{background:var(--ink);color:#fff}
 
 /* barra de abas */
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);max-width:412px;height:72px;border-radius:30px;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px -14px rgba(125,31,82,.35);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 6px;z-index:10}
-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 10.5px "Nunito Sans",system-ui,sans-serif;color:var(--mut)}
-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;box-sizing:content-box;padding:4px 10px;border-radius:14px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:calc(100% - 28px);max-width:412px;height:72px;border-radius:30px;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px -14px rgba(125,31,82,.35);display:grid;grid-template-columns:repeat(6,1fr);align-items:center;padding:0 4px;z-index:10}
+nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font:600 9.5px "Nunito Sans",system-ui,sans-serif;color:var(--mut)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;box-sizing:content-box;padding:4px 9px;border-radius:14px}
 nav a.on{color:var(--ink)}
 nav a.on svg{background:var(--ink);stroke:#fff}
 
@@ -296,7 +296,7 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
 <section class="view" id="v-arte">
 <div class="mono">sem precisar ser boa nisso</div>
 <h1 class="h1">Arte <em>terapia</em></h1>
-<div class="seg" id="aseg" role="tablist"><button class="on" data-a="colorir">Colorir</button><button data-a="pintar">Pintar</button><button data-a="ouvir">Ouvir</button></div>
+<div class="seg" id="aseg" role="tablist"><button class="on" data-a="colorir">Colorir</button><button data-a="desenhar">Desenhar</button></div>
 
 <div data-pane="colorir" style="margin-top:16px">
 <div class="dk2"><div class="card" style="padding:14px"><div id="mandala"></div>
@@ -304,19 +304,27 @@ textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:
 <div><div class="sec" style="margin-top:6px"><h2>Para <em>imprimir</em></h2><a href="#loja">loja</a></div><div class="card" id="prints"></div></div></div>
 </div>
 
-<div data-pane="pintar" style="margin-top:16px" hidden>
-<div class="card" style="padding:14px"><canvas id="cv" aria-label="Tela para pintar com o dedo"></canvas>
+<div data-pane="desenhar" style="margin-top:16px" hidden>
+<div class="card" style="padding:14px"><canvas id="cv" aria-label="Tela para desenhar com o dedo"></canvas>
 <div class="row" style="justify-content:space-between;margin-top:12px"><div class="pal" id="pal2"></div><div class="row"><button class="mono" id="psz">pincel fino</button><button class="mono" id="pclr">limpar</button></div></div></div>
-<p class="note">Pinte com o dedo. Não precisa virar nada.</p>
+<p class="note">Desenhe com o dedo. Não precisa virar nada.</p>
 </div>
 
-<div data-pane="ouvir" style="margin-top:22px" hidden>
+</section>
+
+<!-- OUVIR -->
+<section class="view" id="v-ouvir">
+<div class="mono">músicas, vídeos e uma pausa</div>
+<h1 class="h1">Para <em>ouvir</em></h1>
+<div style="margin-top:24px">
 <div class="dk2"><div style="text-align:center">
 <div class="disc" id="disc"><i></i></div>
 <div class="mono" style="margin-top:20px">tocando · playlist</div>
 <h2 style="font-size:28px;margin-top:6px" id="pname">Domingo <em>sem pressa</em></h2>
 <div class="ctrl"><button aria-label="Anterior" id="pprev"><svg class="ico" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM5 5v14"/></svg></button><button class="playb" id="pplay" aria-label="Tocar"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" id="picon"><path d="M8 5l11 7-11 7z"/></svg></button><button aria-label="Próxima" id="pnext"><svg class="ico" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button></div>
 <p class="note">As playlists vão abrir no Spotify.</p>
+<div style="text-align:left"><div class="sec"><h2>Playlists</h2></div>
+<div class="card" id="plist"></div></div>
 </div><div>
 <div class="card" style="text-align:center"><div class="mono">pausa de um minuto</div><div class="ball" id="ball">pronta?</div><button class="btn m" id="bgo">Respirar comigo</button></div>
 <div class="sec"><h2>Vídeos que me <em>salvam</em></h2></div>
@@ -376,10 +384,10 @@ const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(
 const pick=(box,el)=>[...box.children].forEach(b=>b.classList.toggle('on',b===el));
 
 // abas
-const tabs=[['inicio','Início','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['blog','Blog','<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>'],['comunidade','Comunidade','<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14.2c3 0 6 1.8 6 4.8"/>'],['arte','Arte','<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>'],['exercicios','Exercícios','<circle cx="13" cy="4.5" r="2"/><path d="M13 8l-3 5 3 3v5M10 13l-4 2M13 8l4 3 3-1M13 16l-4 5"/>']];
+const tabs=[['inicio','Início','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['blog','Blog','<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>'],['comunidade','Comunidade','<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14.2c3 0 6 1.8 6 4.8"/>'],['arte','Arte','<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>'],['ouvir','Ouvir','<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'],['exercicios','Exercícios','<circle cx="13" cy="4.5" r="2"/><path d="M13 8l-3 5 3 3v5M10 13l-4 2M13 8l4 3 3-1M13 16l-4 5"/>']];
 $('#nav').innerHTML=tabs.map(t=>`<a href="#${t[0]}" data-v="${t[0]}"><svg viewBox="0 0 24 24">${t[2]}</svg>${t[1]}</a>`).join('');
 const parent={diario:'inicio',ler:'inicio',planos:'inicio',loja:'inicio'};
-const alias={hoje:'inicio',juntas:'comunidade',mover:'exercicios',pintar:'arte',ouvir:'arte'};
+const alias={hoje:'inicio',juntas:'comunidade',mover:'exercicios',pintar:'arte',desenhar:'arte'};
 function show(){let v=(location.hash||'#inicio').slice(1);v=alias[v]||v;if(!$('#v-'+v))v='inicio';$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));const n=parent[v]||v;$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===n));window.scrollTo(0,0)}
 addEventListener('hashchange',show);show();
 
@@ -437,8 +445,8 @@ const msgs=[['M','Mariana','roda burnout · 2h','Hoje consegui almoçar longe do
 $('#posts').innerHTML=msgs.map((m,i)=>`<div class="card msg"><div class="h"><span class="av" style="background:linear-gradient(140deg,${m[6]})">${m[0]}</span><div><b style="font-size:13.5px">${m[1]}</b><div class="mono" style="font-size:9px">${m[2]}</div></div></div><p>${m[3]}</p><div class="r"><button class="hug" data-n="${m[4]}">🤍 <span>${m[4]}</span> abraços</button><span>💬 ${m[5]}</span></div></div>`).join('');
 $('#posts').addEventListener('click',e=>{const b=e.target.closest('.hug');if(!b)return;b.classList.toggle('on');b.querySelector('span').textContent=+b.dataset.n+(b.classList.contains('on')?1:0)});
 
-// arte: abas
-$('#aseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick($('#aseg'),b);$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.a);if(b.dataset.a==='pintar')sizeCv()});
+// arte: abas (colorir e desenhar)
+$('#aseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick($('#aseg'),b);$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.a);if(b.dataset.a==='desenhar')sizeCv()});
 const cols=['#c2287f','#f2bcd2','#f4cfa8','#a8c3b5','#cdb6e2','#7d1f52','#2b1d22'];
 // colorir mandala
 let m='<svg viewBox="-100 -100 200 200" fill="#fff" stroke="#2b1d22" stroke-width="1" aria-label="Mandala para colorir">';
@@ -465,7 +473,10 @@ $('#psz').addEventListener('click',()=>{pw=pw===6?18:6;$('#psz').textContent=pw=
 $('#pclr').addEventListener('click',()=>cx.clearRect(0,0,cv.width,cv.height));
 // ouvir
 const pls=['Domingo <em>sem pressa</em>','Para <em>criar</em>','Para <em>ler</em>','Para <em>dormir</em>'];let pi=0,playing=false;
-const drawP=()=>{$('#pname').innerHTML=pls[pi]};
+const drawP=()=>{$('#pname').innerHTML=pls[pi];$$('#plist .item').forEach((e,i)=>e.style.opacity=i===pi?1:.75)};
+$('#plist').innerHTML=[['Domingo sem pressa','38 min · violão e voz','linear-gradient(140deg,#f2bcd2,#c2287f)'],['Para criar','42 min · instrumental','linear-gradient(140deg,#f4cfa8,#c2287f)'],['Para ler','58 min · piano','linear-gradient(140deg,#a8c3b5,#3f7d5c)'],['Para dormir','35 min · chuva e piano','linear-gradient(140deg,#5b4a50,#2b1d22)']].map((p,i)=>`<button class="item" data-i="${i}"><span class="th" style="background:${p[2]}"></span><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="mono">ouvir</span></button>`).join('');
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;pi=+b.dataset.i;drawP();window.scrollTo({top:0,behavior:'smooth'})});
+drawP();
 $('#pplay').addEventListener('click',()=>{playing=!playing;$('#disc').classList.toggle('spin',playing);$('#picon').innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M8 5l11 7-11 7z"/>'});
 $('#pnext').addEventListener('click',()=>{pi=(pi+1)%pls.length;drawP()});
 $('#pprev').addEventListener('click',()=>{pi=(pi+pls.length-1)%pls.length;drawP()});
