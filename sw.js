@@ -1,6 +1,6 @@
 // Fluxo Criativo: guarda o app no celular para abrir mesmo sem internet.
 // Ao mudar qualquer arquivo do app, aumente o número da versão abaixo.
-const VERSION = 'fluxo-v9';
+const VERSION = 'fluxo-v10';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // Fontes e arquivos do app: usa o que já está guardado e atualiza por trás.
-  if (url.origin === location.origin || url.host.includes('fonts.g')) {
+  if (url.origin === location.origin || url.host.includes('fonts.g') || url.host === 'cdn.jsdelivr.net') {
     e.respondWith(caches.match(req).then(hit => {
       const net = fetch(req).then(r => { if (r.ok || r.type === 'opaque') { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return r; }).catch(() => hit);
       return hit || net;

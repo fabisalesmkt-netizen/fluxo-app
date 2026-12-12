@@ -221,6 +221,47 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 .task b{font-weight:600;flex:1}
 .task .tag{font:500 9.5px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .task .del{color:var(--mut);font-size:18px;padding:0 4px}
+
+
+/* tela de entrada */
+body.locked .app{display:none}
+#gate{position:fixed;inset:0;overflow:auto;background:radial-gradient(120% 70% at 90% 0%,#f8d3e2,#fbeef3 40%,var(--cream) 75%);z-index:50}
+#gate .gwrap{max-width:440px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 22px 40px;position:relative}
+#gate .gast{position:absolute;right:-40px;top:-30px;width:150px;opacity:.35;z-index:0}
+#gate .gwrap>*:not(.gast){position:relative;z-index:1}
+#gate [hidden]{display:none!important}
+#gate label{display:block;font-size:13px;color:var(--mut);margin-top:12px}
+#gate label:first-child{margin-top:0}
+#gate input{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--cream);font:16px "Nunito Sans",system-ui,sans-serif}
+#au-sw{font-size:13.5px;color:var(--mut);margin-top:14px;text-align:center}
+#au-sw button{color:var(--mag);font-weight:700}
+/* blog real */
+#article .capa{width:calc(100% + 36px);margin:-18px -18px 16px;max-height:340px;object-fit:cover;border-radius:26px 26px 0 0;display:block}
+.corpo{font-size:16.5px;line-height:1.7}
+.corpo p{margin:0 0 14px}
+.corpo h2{font-size:24px;margin:22px 0 10px}
+.corpo h3{font-size:20px;margin:18px 0 8px}
+.corpo blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:3px solid var(--mag);font:italic 400 19px/1.45 Fraunces,serif;color:var(--wine)}
+.corpo ul,.corpo ol{padding-left:22px;margin:0 0 14px}
+.corpo a{color:var(--mag);text-decoration:underline}
+.likeb{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:14px;background:#fff}
+.likeb span{font-size:18px;color:var(--mag)}
+.likeb.on{background:var(--blush);border-color:var(--pink)}
+dialog{border:0;border-radius:28px;padding:24px;width:min(420px,calc(100% - 32px));box-shadow:0 30px 60px -20px rgba(43,29,34,.45);background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:rgba(43,29,34,.45)}
+dialog label{display:block;font-size:13px;color:var(--mut);margin-top:12px}
+dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;font:16px "Nunito Sans",system-ui,sans-serif}
+#au-sw{font-size:13px;color:var(--mut);margin-top:14px}
+#au-sw button{color:var(--mag);font-weight:700}
+.x{position:absolute;right:16px;top:14px;font-size:22px;color:var(--mut)}
+.ed-title{width:100%;border:0;background:none;font:400 30px/1.15 Fraunces,serif;color:var(--ink);outline:none}
+.ed-sel{border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:#fff;font:600 14px "Nunito Sans",system-ui,sans-serif}
+.ed-capa{margin-top:14px;border:1.5px dashed var(--pink);border-radius:20px;min-height:150px;display:grid;place-items:center;text-align:center;color:var(--mut);overflow:hidden;background:var(--cream)}
+.ed-capa img{width:100%;max-height:300px;object-fit:cover;display:block}
+.ed-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;position:sticky;top:0;background:#fff;padding:8px 0;z-index:2}
+.ed-bar button{border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:600 13px "Nunito Sans",system-ui,sans-serif;background:#fff}
+.ed-c{min-height:320px;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:6px;outline:none;background:#fffdfb}
+.ed-c:empty::before{content:attr(data-ph);color:var(--mut)}
 /* mais */
 .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .more a{background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 30px -18px rgba(125,31,82,.28)}
@@ -248,7 +289,7 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 }
 </style>
 </head>
-<body>
+<body class="locked">
 <div class="app">
 <header class="top"><a class="brand" href="#inicio">seu fluxo <em>criativo</em></a><div class="r"><button class="ib" aria-label="Avisos"><svg class="ico" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></button><a class="av" href="#planos" aria-label="Perfil e planos">F</a></div></header>
 <main>
@@ -257,7 +298,7 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 <section class="view" id="v-inicio">
 <div class="dk2"><div>
 <div class="mono" id="today" style="color:var(--ink);margin-top:14px"></div>
-<h1 class="h1" style="margin-top:10px">Oi, Fabi.<br>Bem-vinda ao <em>seu fluxo</em>!</h1>
+<h1 class="h1" style="margin-top:10px">Oi, <span id="hi-n">você</span>.<br>Bem-vinda ao <em>seu fluxo</em>!</h1>
 <div class="mono sub">o que der hoje já conta</div>
 <div style="margin-top:22px"><div class="row" style="justify-content:space-between"><b style="font-weight:600;font-size:14px">Como está sua energia?</b><span class="mono" style="font-size:9.5px">toque uma</span></div>
 <div class="row" id="energy" style="margin-top:10px" role="group" aria-label="Energia de hoje"><button class="pill" data-e="0">🌙 Pouca</button><button class="pill on" data-e="1">☁️ Média</button><button class="pill" data-e="2">☀️ Muita</button></div></div>
@@ -324,7 +365,7 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 
 <!-- BLOG -->
 <section class="view" id="v-blog">
-<div class="mono">o que eu vivi, li e testei</div>
+<div class="row" style="justify-content:space-between"><div class="mono">o que eu vivi, li e testei</div><a class="mono" href="#painel" id="blog-painel" hidden style="color:var(--mag)">painel ✎</a></div>
 <h1 class="h1">Entre <em>nós</em></h1>
 <div class="scroll" id="bcats" style="margin-top:18px;padding-bottom:4px" role="group" aria-label="Temas"></div>
 <div id="article" class="card" hidden style="margin-top:16px"></div>
@@ -489,6 +530,13 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 <div style="text-align:right"><button class="mono" id="ls-clr">apagar as feitas</button></div>
 </section>
 
+<!-- PAINEL DO BLOG -->
+<section class="view" id="v-painel">
+<div class="mono">só a fabi vê esta tela</div>
+<h1 class="h1">Painel do <em>Entre nós</em></h1>
+<div id="pn-body" style="margin-top:20px"><p class="note">Carregando...</p></div>
+</section>
+
 <!-- PLANOS -->
 <section class="view" id="v-planos">
 <div class="mono">planos</div>
@@ -557,25 +605,6 @@ $('#dsv').addEventListener('click',()=>{const t=$('#dtx').value.trim();if(!t)ret
 // ler
 $('#rlist').innerHTML=[['Burnout','Emily e Amelia Nagoski','8 min','linear-gradient(160deg,#f2bcd2,#c2287f)'],['Sociedade do cansaço','Byung-Chul Han','6 min','linear-gradient(160deg,#5b4a50,#2b1d22)'],['Autocompaixão','Kristin Neff','7 min','linear-gradient(160deg,#a8c3b5,#5f8673)']].map(b=>`<div class="item"><span class="th" style="background:${b[3]};height:70px;width:50px;border-radius:5px 10px 10px 5px"></span><span><b>${b[0]}</b><small>${b[1]}</small></span><span class="mono">${b[2]}</span></div>`).join('');
 let rl=600,rid=null;$('#rgo').addEventListener('click',()=>{if(rid){clearInterval(rid);rid=null;$('#rgo').textContent='Continuar';return}$('#rgo').textContent='Pausar';rid=setInterval(()=>{rl--;$('#rtm').textContent=fmt(rl);if(rl<=0){clearInterval(rid);rid=null;rl=600;$('#rtm').textContent='boa leitura!';$('#rgo').textContent='Ler por 10 min'}},1000)});
-
-// blog
-const cats=['Tudo','Burnout','Ansiedade','Endometriose','Rotina','Casa','Leituras'];
-const bg={Burnout:'radial-gradient(circle at 30% 30%,#fbd3e2,#e57fab 70%,#c2287f)',Ansiedade:'#efe6f6',Endometriose:'#fde3d6',Rotina:'#e6f0ea',Casa:'#fff3d9',Leituras:'#f1e8e2'};
-const posts=[['Burnout','O que ninguém conta sobre <em style="color:inherit">voltar ao trabalho</em> depois do afastamento','6 min'],['Burnout','O dia em que o café esfriou e eu não percebi','5 min'],['Ansiedade','O aperto no peito às 18h de domingo','4 min'],['Endometriose','Cólica não é frescura: o que eu queria ter ouvido antes','7 min'],['Rotina','Uma manhã sem celular (e o que aconteceu)','3 min'],['Casa','Arrumar a casa nova sem pressa','6 min'],['Leituras','5 livros para quando o trabalho engoliu tudo','8 min']];
-let cat='Tudo';
-const plain=s=>s.replace(/<[^>]+>/g,'');
-const drawBlog=()=>{const l=posts.map((p,i)=>[p,i]).filter(([p])=>cat==='Tudo'||p[0]===cat);const f=l[0];
-$('#bfeat').hidden=!f;if(f){$('#bfeat').dataset.i=f[1];$('#bfeat').innerHTML=`<svg class="seal" width="92" height="92" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 5"/><text x="50" y="47" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#fff" letter-spacing="1.5">NOVO</text><text x="50" y="60" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#fff" letter-spacing="1.5">TEXTO</text></svg><div class="ov"><div class="mono" style="color:#fff">${f[0][0]} · ${f[0][2]}</div><h2>${f[0][1]}</h2></div>`}
-$('#blist').innerHTML=l.slice(1).map(([p,i])=>`<button class="bp" data-i="${i}"><span class="im" style="background:${bg[p[0]]}"></span><span><span class="mono" style="font-size:9.5px">${p[0]} · ${p[2]}</span><h3>${p[1]}</h3></span></button>`).join('')||'<p class="note">Mais textos em breve.</p>'};
-$('#bcats').innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}">${c}</button>`).join('');
-$('#bcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;pick($('#bcats'),b);closePost();drawBlog()});
-const openPost=i=>{const p=posts[i];$('#blogbody').hidden=true;$('#article').hidden=false;$('#article').innerHTML=`<div class="mono">${p[0]} · ${p[2]} de leitura</div><h2>${p[1]}</h2><p>Aqui entra o meu texto: o que aconteceu, o que eu li sobre isso e o que tem funcionado pra mim.</p><p>Quando o assunto pedir uma especialista, eu chamo uma profissional pra conversar com a gente.</p><button class="oval" id="aclose">voltar</button>`;$('#aclose').addEventListener('click',closePost);window.scrollTo(0,0)};
-const closePost=()=>{$('#article').hidden=true;$('#blogbody').hidden=false};
-$('#blist').addEventListener('click',e=>{const b=e.target.closest('.bp');if(b)openPost(+b.dataset.i)});
-$('#bfeat').addEventListener('click',()=>openPost(+$('#bfeat').dataset.i));
-drawBlog();
-$('#homeblog').innerHTML=[1,2].map(i=>{const p=posts[i];return `<button class="card post" data-i="${i}"><span class="im" style="background:${bg[p[0]]}"></span><span><span class="chip" style="padding:4px 9px">${p[0]}</span><h3>${p[1]}</h3><span class="mono" style="display:block;margin-top:6px;font-size:9.5px">${p[2]} de leitura</span></span></button>`}).join('');
-$('#homeblog').addEventListener('click',e=>{const b=e.target.closest('.post');if(!b)return;location.hash='blog';setTimeout(()=>openPost(+b.dataset.i),30)});
 
 // comunidade
 const msgs=[['M','Mariana','roda burnout · 2h','Hoje consegui almoçar longe do computador pela primeira vez em meses. Parece pouco, mas pra mim foi enorme.',48,12,'#cdb6e2,#7d4fa3'],['J','Juliana','roda leitura · 5h','Alguém mais começou o livro do mês? Já sublinhei metade.',21,8,'#f2bcd2,#c2287f'],['C','Carla','desafio · ontem','Primeira vez em meses que fiquei 15 minutos sem olhar o celular.',63,15,'#b9d4c4,#3f7d5c']];
@@ -730,6 +759,25 @@ show();
 
 }
 </script>
+
+<section id="gate" hidden>
+<div class="gwrap">
+<div class="brand" style="font-size:24px">seu fluxo <em>criativo</em></div>
+<svg class="gast" viewBox="0 0 100 100" aria-hidden="true"><g fill="#e86aa2"><rect x="44" y="8" width="12" height="84" rx="6"/><rect x="44" y="8" width="12" height="84" rx="6" transform="rotate(60 50 50)"/><rect x="44" y="8" width="12" height="84" rx="6" transform="rotate(120 50 50)"/></g></svg>
+<h1 class="h1" id="au-t" style="margin-top:28px">Entrar no <em>seu fluxo</em></h1>
+<div class="mono sub">ciclo, hábitos, arte, leituras e uma comunidade de mulheres</div>
+<form id="au-form" class="card" style="margin-top:22px"><label>Como você quer ser chamada?<input id="au-nome" autocomplete="given-name"></label>
+<label>E-mail<input id="au-email" type="email" required autocomplete="email"></label>
+<label>Senha<input id="au-pass" type="password" minlength="6" autocomplete="current-password"></label>
+<div style="margin-top:16px"><button class="btn m" id="au-go" style="width:100%">Entrar</button></div>
+<p class="note" id="au-msg" aria-live="polite" style="margin-bottom:0"></p></form>
+<div id="au-sw"></div>
+</div></section>
+<dialog id="menu"><button class="x" id="mn-x" aria-label="Fechar">×</button>
+<div class="mono">sua conta</div><h2 style="font-size:28px;margin-top:6px">Oi, <em id="mn-n"></em></h2>
+<div style="display:grid;gap:8px;margin-top:18px"><a class="btn m" href="#painel" id="mn-p" hidden>Painel do Entre nós</a><a class="btn s" href="#planos">Planos</a><button class="btn s" id="mn-out">Sair</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="conta.js?v=1"></script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
