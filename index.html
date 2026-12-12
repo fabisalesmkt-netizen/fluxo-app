@@ -213,6 +213,14 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 .hab .dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .hab .dots i.on{background:var(--mag)}
 .hab .del{color:var(--mut);font-size:18px;padding:0 4px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.task:first-child{border:0}
+.task .ck{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--pink);display:grid;place-items:center;flex:none;color:#fff;font-size:13px}
+.task.on .ck{background:var(--mag);border-color:var(--mag)}
+.task.on b{text-decoration:line-through;color:var(--mut)}
+.task b{font-weight:600;flex:1}
+.task .tag{font:500 9.5px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.task .del{color:var(--mut);font-size:18px;padding:0 4px}
 /* mais */
 .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .more a{background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 30px -18px rgba(125,31,82,.28)}
@@ -251,8 +259,8 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 <div class="mono" id="today" style="color:var(--ink);margin-top:14px"></div>
 <h1 class="h1" style="margin-top:10px">Oi, Fabi.<br>Bem-vinda ao <em>seu fluxo</em>!</h1>
 <div class="mono sub">o que der hoje já conta</div>
-<div style="margin-top:22px"><div class="row" style="justify-content:space-between"><b style="font-weight:600;font-size:14px">Quanta bateria você tem hoje?</b><span class="mono" style="font-size:9.5px">toque uma</span></div>
-<div class="row" id="energy" style="margin-top:10px" role="group" aria-label="Energia de hoje"><button class="pill" data-e="0">🪫 Pouca</button><button class="pill on" data-e="1">🔋 Meia</button><button class="pill" data-e="2">⚡ Cheia</button></div></div>
+<div style="margin-top:22px"><div class="row" style="justify-content:space-between"><b style="font-weight:600;font-size:14px">Como está sua energia?</b><span class="mono" style="font-size:9.5px">toque uma</span></div>
+<div class="row" id="energy" style="margin-top:10px" role="group" aria-label="Energia de hoje"><button class="pill" data-e="0">🌙 Pouca</button><button class="pill on" data-e="1">☁️ Média</button><button class="pill" data-e="2">☀️ Muita</button></div></div>
 <div class="pausa">
 <svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><g fill="#e86aa2"><rect x="44" y="8" width="12" height="84" rx="6"/><rect x="44" y="8" width="12" height="84" rx="6" transform="rotate(60 50 50)"/><rect x="44" y="8" width="12" height="84" rx="6" transform="rotate(120 50 50)"/></g></svg>
 <div class="mono" style="color:var(--wine);position:relative" id="d-k"></div>
@@ -303,7 +311,7 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 <!-- LER -->
 <section class="view" id="v-ler">
 <div class="mono">clube do livro de dezembro</div>
-<h1 class="h1">Um livro <em>por mês</em></h1>
+<h1 class="h1">Livros</h1>
 <div class="card" style="margin-top:20px;display:flex;gap:18px;align-items:center">
 <span style="width:96px;height:138px;border-radius:6px 14px 14px 6px;background:linear-gradient(160deg,#a8c3b5,#5f8673);box-shadow:inset 5px 0 0 rgba(0,0,0,.12);flex:none"></span>
 <div style="flex:1"><h3 style="font-size:24px">Autocompaixão</h3><small style="color:var(--mut)">Kristin Neff</small><div class="bar"><i style="width:28%"></i></div><div class="mono" style="margin-top:6px;font-size:9.5px">página 64 · conversa em 28/12</div>
@@ -316,7 +324,7 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 
 <!-- BLOG -->
 <section class="view" id="v-blog">
-<div class="mono">conversas da fabi, sem filtro</div>
+<div class="mono">o que eu vivi, li e testei</div>
 <h1 class="h1">Entre <em>nós</em></h1>
 <div class="scroll" id="bcats" style="margin-top:18px;padding-bottom:4px" role="group" aria-label="Temas"></div>
 <div id="article" class="card" hidden style="margin-top:16px"></div>
@@ -330,7 +338,7 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 <!-- COMUNIDADE -->
 <section class="view" id="v-comunidade">
 <div class="mono">aqui ninguém te julga</div>
-<h1 class="h1">A nossa <em>roda</em></h1>
+<h1 class="h1">Comunidade</h1>
 <div class="dk2" style="margin-top:20px"><div>
 <div class="card ask"><div class="mono" style="color:#a8603a">pergunta da semana</div><h3 style="font-size:22px;margin-top:8px;line-height:1.2">Qual foi a melhor parte do seu dia até agora?</h3>
 <div class="row" style="justify-content:space-between;margin-top:14px"><span style="font-size:12.5px;color:var(--mut)">86 respostas</span><a class="oval" href="#comunidade" id="resp">responder</a></div></div>
@@ -367,7 +375,7 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 <!-- OUVIR -->
 <section class="view" id="v-ouvir">
 <div class="mono">pra tocar enquanto a vida acontece</div>
-<h1 class="h1">Dá o <em>play</em></h1>
+<h1 class="h1">Ouvir</h1>
 <div style="margin-top:24px">
 <div class="dk2"><div style="text-align:center">
 <div class="disc" id="disc"><i></i></div>
@@ -388,7 +396,7 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 <!-- EXERCÍCIOS -->
 <section class="view" id="v-exercicios">
 <div class="mono">o que o corpo topar hoje</div>
-<h1 class="h1">Mexe esse <em style="color:var(--sage)">corpo</em></h1>
+<h1 class="h1">Exercícios</h1>
 <div class="row" id="mtime" style="margin-top:18px" role="group" aria-label="Quanto tempo você tem"><button class="pill on" data-m="5">5 min</button><button class="pill" data-m="10">10 min</button><button class="pill" data-m="15">15 min</button></div>
 <div class="dk2"><div>
 <div class="mhero">
@@ -447,13 +455,14 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 <div class="mono">tudo do seu fluxo</div>
 <h1 class="h1">Mais <em>coisas boas</em></h1>
 <div class="more">
-<a href="#blog"><span class="t" style="background:var(--blush);color:var(--mag)"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></span><b>Entre nós</b><small>Conversas da Fabi</small></a>
 <a href="#ouvir"><span class="t" style="background:#efe6f6;color:#7d4fa3"><svg class="ico" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><b>Ouvir</b><small>Playlists e vídeos</small></a>
-<a href="#exercicios"><span class="t" style="background:#e6f0ea;color:var(--sage)"><svg class="ico" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M13 8l-3 5 3 3v5M10 13l-4 2M13 8l4 3 3-1M13 16l-4 5"/></svg></span><b>Exercícios</b><small>O que o corpo topar</small></a>
-<a href="#habitos" style="grid-column:1/-1;background:var(--blush);box-shadow:none"><span class="t" style="background:#fff;color:var(--mag)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><b>Hábitos do dia</b><small>Sua listinha para ir marcando</small></a>
-<a href="#diario"><span class="t" style="background:#fde3d6;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><b>Diário</b><small>Só você lê</small></a>
-<a href="#ler"><span class="t" style="background:#f1e8e2;color:var(--ink)"><svg class="ico" viewBox="0 0 24 24"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2-3-2-6-3-10-2z"/></svg></span><b>Leituras</b><small>Um livro por mês</small></a>
-<a href="#loja"><span class="t" style="background:#fff3d9;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg></span><b>Loja</b><small>Diários e planners</small></a>
+<a href="#ler"><span class="t" style="background:#f1e8e2;color:var(--ink)"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></span><b>Livros</b><small>Um livro por mês</small></a>
+<a href="#exercicios"><span class="t" style="background:#e6f0ea;color:var(--sage)"><svg class="ico" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M13 8l-3 5 3 3v5M10 13l-4 2M13 8l4 3 3-1M13 16l-4 5"/></svg></span><b>Exercícios</b><small>Movimento leve</small></a>
+<a href="#fluxo"><span class="t" style="background:var(--blush);color:var(--mag)"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></span><b>Meu fluxo</b><small>Ciclo e sintomas</small></a>
+<a href="#habitos"><span class="t" style="background:#fff3d9;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><b>Hábitos</b><small>Pra marcar todo dia</small></a>
+<a href="#lista"><span class="t" style="background:#fde3d6;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><b>Lista</b><small>Tarefas do dia a dia</small></a>
+<a href="#diario"><span class="t" style="background:#f8e1ea;color:var(--mag)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><b>Diário</b><small>Só você lê</small></a>
+<a href="#loja"><span class="t" style="background:#fff8f1;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg></span><b>Loja</b><small>Diários e planners</small></a>
 <a href="#planos" style="grid-column:1/-1;background:var(--ink);color:#fff"><span class="mono" style="color:#e9a9c6">turma fundadora</span><b style="color:#fff">Planos e <em style="color:#f2a3c6">assinatura</em></b><small style="color:#cbbcc1">R$ 29 por mês para as primeiras 50</small></a>
 </div>
 </section>
@@ -467,6 +476,17 @@ input[type=range]{width:100%;accent-color:var(--mag)}
 <div class="card" id="hb-list"></div>
 <div class="card" style="display:flex;gap:8px"><input id="hb-new" placeholder="Criar um hábito seu" style="flex:1;border:1px solid var(--line);border-radius:99px;padding:0 16px;min-height:46px;background:var(--cream);font:16px 'Nunito Sans',system-ui,sans-serif"><button class="btn" id="hb-add">Adicionar</button></div>
 <p class="note">As bolinhas mostram os últimos 7 dias de cada hábito.</p>
+</section>
+
+<!-- LISTA -->
+<section class="view" id="v-lista">
+<div class="mono">pra tirar da cabeça e colocar no papel</div>
+<h1 class="h1">Lista</h1>
+<div class="card" style="margin-top:20px"><div style="display:flex;gap:8px"><input id="ls-new" placeholder="O que precisa ser feito?" style="flex:1;border:1px solid var(--line);border-radius:99px;padding:0 16px;min-height:46px;background:var(--cream);font:16px 'Nunito Sans',system-ui,sans-serif"><button class="btn" id="ls-add">Adicionar</button></div>
+<div class="tg" id="ls-cat" style="margin-top:12px"><button class="on">Casa</button><button>Trabalho</button><button>Pessoal</button><button>Compras</button></div></div>
+<div class="seg" id="ls-f" style="max-width:420px"><button class="on" data-f="todas">Todas</button><button data-f="abertas">A fazer</button><button data-f="feitas">Feitas</button></div>
+<div class="card" id="ls-list" style="margin-top:14px"></div>
+<div style="text-align:right"><button class="mono" id="ls-clr">apagar as feitas</button></div>
 </section>
 
 <!-- PLANOS -->
@@ -499,13 +519,13 @@ const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(
 const pick=(box,el)=>[...box.children].forEach(b=>b.classList.toggle('on',b===el));
 
 // abas
-const IC={inicio:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',fluxo:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',blog:'<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',comunidade:'<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14.2c3 0 6 1.8 6 4.8"/>',arte:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',ouvir:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',exercicios:'<circle cx="13" cy="4.5" r="2"/><path d="M13 8l-3 5 3 3v5M10 13l-4 2M13 8l4 3 3-1M13 16l-4 5"/>',mais:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
-const tabs=[['inicio','Início',''],['fluxo','Meu fluxo',''],['comunidade','Comunidade',''],['arte','Arte',''],['blog','Blog','dk'],['ouvir','Ouvir','dk'],['exercicios','Exercícios','dk'],['mais','Mais','mob']];
+const IC={inicio:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',fluxo:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',blog:'<path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M10 8h5M10 12h5"/>',comunidade:'<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14.2c3 0 6 1.8 6 4.8"/>',arte:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 2-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',ouvir:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',exercicios:'<circle cx="13" cy="4.5" r="2"/><path d="M13 8l-3 5 3 3v5M10 13l-4 2M13 8l4 3 3-1M13 16l-4 5"/>',ler:'<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',habitos:'<path d="M4 12l5 5L20 6"/>',lista:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',mais:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'};
+const tabs=[['inicio','Início',''],['blog','Blog',''],['arte','Arte',''],['comunidade','Comunidade',''],['ouvir','Ouvir','dk'],['ler','Livros','dk'],['exercicios','Exercícios','dk'],['fluxo','Meu fluxo','dk'],['habitos','Hábitos','dk'],['lista','Lista','dk'],['mais','Mais','mob']];
 $('#nav').innerHTML=tabs.map(t=>`<a href="#${t[0]}" data-v="${t[0]}" class="${t[2]}"><svg viewBox="0 0 24 24">${IC[t[0]]}</svg>${t[1]}</a>`).join('');
 const desk=()=>matchMedia('(min-width:900px)').matches;
-const parent={habitos:'mais',diario:'mais',ler:'mais',planos:'mais',loja:'mais',blog:'mais',ouvir:'mais',exercicios:'mais'};
+const mobT=['inicio','blog','arte','comunidade'],deskT=tabs.filter(t=>t[2]!=='mob').map(t=>t[0]);
 const alias={hoje:'inicio',juntas:'comunidade',mover:'exercicios',pintar:'arte',desenhar:'arte'};
-function show(){let v=(location.hash||'#inicio').slice(1);v=alias[v]||v;if(!$('#v-'+v))v='inicio';$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));const n=desk()?(['blog','ouvir','exercicios'].includes(v)?v:(parent[v]?'inicio':v)):(parent[v]||v);$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===n));if(v==='fluxo')fxDraw();window.scrollTo(0,0)}
+function show(){let v=(location.hash||'#inicio').slice(1);v=alias[v]||v;if(!$('#v-'+v))v='inicio';$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));const n=desk()?(deskT.includes(v)?v:'inicio'):(mobT.includes(v)?v:'mais');$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===n));if(v==='fluxo')fxDraw();window.scrollTo(0,0)}
 addEventListener('hashchange',show);
 
 // data e semana
@@ -631,7 +651,7 @@ const lastD=()=>midnight(cfg.last+'T12:00');
 const cday=d=>{const n=Math.floor((midnight(d)-lastD())/DAY);return((n%cfg.len)+cfg.len)%cfg.len+1};
 const ovD=()=>cfg.len-14;
 const phase=c=>c<=cfg.plen?'men':(c>=ovD()-5&&c<=ovD()+1)?(c===ovD()?'ov':'fer'):c<ovD()-5?'fol':'lut';
-const FASES={men:['menstruação','Fase <em>menstrual</em>','É comum a energia cair nesses dias. Se der, troca a meta do dia por uma menor e deixa a bolsa de água quente por perto.','colorir alguma coisa','#arte'],fol:['fase folicular','A energia <em>costuma voltar</em>','Muita gente sente mais disposição nessa fase. Bom momento pra tirar aquele projeto da gaveta.','mexer o corpo','#exercicios'],fer:['janela fértil','Perto da <em>ovulação</em>','Pra muitas mulheres, é a fase de mais disposição e vontade de conversar.','ir pra roda','#comunidade'],ov:['ovulação estimada','Dia de <em>ovulação</em>','Esse dia é uma estimativa feita com as datas que você registrou. Cada corpo tem o seu ritmo.','ir pra roda','#comunidade'],lut:['fase lútea','Fase <em>lútea</em>','Inchaço, irritação e vontade de doce aparecem muito por aqui. Não é frescura, é hormônio.','dar o play','#ouvir']};
+const FASES={men:['menstruação','Fase <em>menstrual</em>','É comum a energia cair nesses dias. Se der, troca a meta do dia por uma menor e deixa a bolsa de água quente por perto.','colorir alguma coisa','#arte'],fol:['fase folicular','A energia <em>costuma voltar</em>','Muita gente sente mais disposição nessa fase. Bom momento pra tirar aquele projeto da gaveta.','mexer o corpo','#exercicios'],fer:['janela fértil','Perto da <em>ovulação</em>','Pra muitas mulheres, é a fase de mais disposição e vontade de conversar.','ir pra comunidade','#comunidade'],ov:['ovulação estimada','Dia de <em>ovulação</em>','Esse dia é uma estimativa feita com as datas que você registrou. Cada corpo tem o seu ritmo.','ir pra comunidade','#comunidade'],lut:['fase lútea','Fase <em>lútea</em>','Inchaço, irritação e vontade de doce aparecem muito por aqui. Não é frescura, é hormônio.','ouvir algo','#ouvir']};
 let fxMonth=new Date(T0.getFullYear(),T0.getMonth(),1),fxSel=iso(T0);
 function fxDraw(){
  const c=cday(T0),ph=phase(c),f=FASES[ph];
@@ -691,6 +711,20 @@ $('#hb-list').addEventListener('click',e=>{const row=e.target.closest('.hab');if
 const hAdd=()=>{const v=$('#hb-new').value.trim();if(!v||habs.includes(v))return;habs.push(v);$('#hb-new').value='';hsave();hDraw()};
 $('#hb-add').addEventListener('click',hAdd);$('#hb-new').addEventListener('keydown',e=>{if(e.key==='Enter')hAdd()});
 hDraw();
+
+// lista de tarefas
+let tasks=[{t:'Pagar a conta de luz',c:'Casa',d:0},{t:'Responder o e-mail da cliente',c:'Trabalho',d:0},{t:'Comprar café',c:'Compras',d:1},{t:'Marcar a consulta',c:'Pessoal',d:0}];
+try{const x=JSON.parse(localStorage.getItem('fluxo-lista')||'null');if(x)tasks=x}catch(e){}
+let lsF='todas';const lsSave=()=>{try{localStorage.setItem('fluxo-lista',JSON.stringify(tasks))}catch(e){}};
+function lsDraw(){const l=tasks.map((t,i)=>[t,i]).filter(([t])=>lsF==='todas'||(lsF==='feitas'?t.d:!t.d));
+ $('#ls-list').innerHTML=l.map(([t,i])=>`<div class="task${t.d?' on':''}" data-i="${i}"><button class="ck" aria-label="Marcar">${t.d?'✓':''}</button><b>${esc(t.t)}</b><span class="tag">${esc(t.c)}</span><button class="del" aria-label="Apagar">×</button></div>`).join('')||'<p class="note" style="margin:0">Nada por aqui. Aproveita.</p>'}
+$('#ls-list').addEventListener('click',e=>{const r=e.target.closest('.task');if(!r)return;const i=+r.dataset.i;if(e.target.closest('.del'))tasks.splice(i,1);else tasks[i].d=tasks[i].d?0:1;lsSave();lsDraw()});
+$('#ls-cat').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick($('#ls-cat'),b)});
+const lsAdd=()=>{const v=$('#ls-new').value.trim();if(!v)return;tasks.unshift({t:v,c:$('#ls-cat .on').textContent,d:0});$('#ls-new').value='';lsSave();lsDraw()};
+$('#ls-add').addEventListener('click',lsAdd);$('#ls-new').addEventListener('keydown',e=>{if(e.key==='Enter')lsAdd()});
+$('#ls-f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lsF=b.dataset.f;pick($('#ls-f'),b);lsDraw()});
+$('#ls-clr').addEventListener('click',()=>{tasks=tasks.filter(t=>!t.d);lsSave();lsDraw()});
+lsDraw();
 fxDraw();
 show();
 
