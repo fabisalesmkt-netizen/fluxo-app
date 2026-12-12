@@ -66,22 +66,25 @@ if (av) av.addEventListener('click', e => { e.preventDefault(); if (user) openMe
 function openAuth(mode, msg) { lock(true); setMode(mode); $('#au-msg').textContent = msg || ''; }
 function setMode(m) {
   $('#gate').dataset.m = m;
-  $('#au-t').innerHTML = m === 'criar' ? 'Criar sua <em>conta</em>' : m === 'senha' ? 'Nova <em>senha</em>' : 'Entrar no <em>seu fluxo</em>';
+  $('#au-t').innerHTML = m === 'senha' ? 'Vamos criar uma <em>senha nova</em>' : 'Que bom que você chegou, <em>mulher</em>!';
   $('#au-nome').parentElement.hidden = m !== 'criar';
   $('#au-pass').parentElement.hidden = m === 'senha';
-  $('#au-go').textContent = m === 'criar' ? 'Criar conta' : m === 'senha' ? 'Enviar link' : 'Entrar';
+  $('#au-go').textContent = m === 'criar' ? 'Criar minha conta' : m === 'senha' ? 'Enviar link' : 'Entrar';
   $('#au-sw').innerHTML = m === 'entrar' ? 'Ainda não tem conta? <button type="button" data-m="criar">Criar agora</button> · <button type="button" data-m="senha">Esqueci a senha</button>' : 'Já tem conta? <button type="button" data-m="entrar">Entrar</button>';
 }
 document.addEventListener('click', e => { const b = e.target.closest('#au-sw [data-m]'); if (b) { setMode(b.dataset.m); $('#au-msg').textContent = ''; } });
 $('#au-form').addEventListener('submit', async e => {
   e.preventDefault();
   const m = $('#gate').dataset.m, email = $('#au-email').value.trim(), pass = $('#au-pass').value, n = $('#au-nome').value.trim();
-  const msg = $('#au-msg'), go = $('#au-go'); go.disabled = true; msg.textContent = 'Um segundinho...';
+  const msg = $('#au-msg'), go = $('#au-go');
+  if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Falta o seu email (ou ele está incompleto).'; return; }
+  if (m !== 'senha' && pass.length < 6) { msg.textContent = 'A senha precisa ter pelo menos 6 caracteres.'; return; }
+  go.disabled = true; msg.textContent = 'Um segundinho...';
   let r;
   if (m === 'criar') {
-    if (!n) { msg.textContent = 'Como você quer ser chamada?'; go.disabled = false; return; }
+    if (!n) { msg.textContent = 'Conta pra gente como quer ser chamada.'; go.disabled = false; return; }
     r = await sb.auth.signUp({ email, password: pass, options: { data: { nome: n }, emailRedirectTo: location.origin + '/' } });
-    if (!r.error) msg.textContent = r.data.session ? 'Conta criada!' : 'Pronto! Mandamos um e-mail para você confirmar a conta. Depois é só entrar.';
+    if (!r.error) msg.textContent = r.data.session ? 'Conta criada!' : 'Pronto! Mandamos um email pra você confirmar. Abre lá (e dá uma olhada no spam, vai que...).';
   } else if (m === 'senha') {
     r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' });
     if (!r.error) msg.textContent = 'Se esse e-mail tiver conta, chega um link para criar uma senha nova.';
