@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxo Criativo</title>
+<meta name="claude:search" content="Protótipo navegável de um aplicativo de bem-estar criativo para mulheres, com abas Hoje, Diário, Ler, Pintar, Mover, Ouvir e Juntas. A pessoa escolhe a energia do dia, recebe uma atividade de 15 minutos, escreve no diário, pinta um desenho no celular, ouve músicas, vê vídeos indicados, faz uma pausa de respiração e compara planos de assinatura mensal ou anual. Inclui um blog pessoal por temas e uma aba de movimento leve, com yoga, alongamento e caminhada. Visual de app móvel limpo, com letras arredondadas, magenta e ondas rosa-claro.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c2287f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fluxo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf8f7,#141214);--card:light-dark(#ffffff,#1f1c1f);--ink:light-dark(#1d1a1d,#f4eff3);--soft:light-dark(#77707a,#ada4ad);--mag:light-dark(#c2287f,#e055a3);--mag2:light-dark(#96205f,#b83a82);--pink:light-dark(#f8dfec,#3a2431);--line:light-dark(#eee8ec,#2e292e);--sand:light-dark(#f2ede9,#262226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;font-family:Quicksand,"Nunito Sans",sans-serif;font-weight:700;color:var(--ink)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:0}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:430px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;overflow:hidden}
+.wave{position:absolute;top:-10px;right:-40px;width:260px;pointer-events:none}
+header{position:relative;display:flex;align-items:center;justify-content:space-between;padding:20px 20px 4px}
+.logo{display:block;line-height:.9}
+.logo b{display:block;font:700 26px/0.92 Quicksand,sans-serif;color:var(--mag);letter-spacing:-.01em}
+.logo small{display:block;font-size:11px;color:var(--soft);margin-top:4px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 15px Quicksand,sans-serif}
+main{position:relative;padding:8px 20px 112px}
+.view{display:none}.view.on{display:block}
+.k{font-size:14px;color:var(--soft);margin:0 0 4px}
+.big{font-size:30px;margin:2px 0 16px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);padding:0 16px;font-weight:700;color:var(--soft)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{background:var(--ink);color:var(--bg);font-weight:700;padding:0 22px}
+.btn.alt{background:var(--sand);color:var(--ink)}
+.btn.mag{background:var(--mag);color:#fff}
+.note{font-size:13px;color:var(--soft);margin:6px 0 14px}
+.sec{font-size:20px;margin:26px 0 12px}
+.bar{height:6px;border-radius:9px;background:var(--line);margin:8px 0}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--mag)}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.item:first-child{border:0;padding-top:0}
+.item b{display:block}
+.item span{font-size:13px;color:var(--soft)}
+.th{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--soft);text-decoration:none;padding:6px 0;border-radius:12px}
+nav a.on{color:var(--mag);background:var(--pink)}
+nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div class="app">
+<svg class="wave" viewBox="0 0 260 160" aria-hidden="true"><path d="M10 40c40-30 70-20 90 10s50 50 90 20 50-30 70-10" fill="none" stroke="var(--pink)" stroke-width="16" stroke-linecap="round"/></svg>
+<header><span class="logo"><b>fluxo<br>criativo</b><small>essência criativa em movimento</small></span><a class="av" href="#planos" aria-label="Perfil e planos" style="text-decoration:none">A</a></header>
+<main>
+
+<style>
+.dose{background:var(--mag);border:0;color:#fff;position:relative;overflow:hidden}
+.dose h2{color:#fff;font-size:26px;margin:4px 0 8px;max-width:15ch}
+.dose p{margin:0 0 12px;opacity:.92;max-width:28ch}
+.dose .btn{background:#fff;color:var(--mag2)}
+.dose .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+.dose svg{position:absolute;right:-20px;bottom:-14px;width:170px;opacity:.35}
+.timer{font:700 34px/1 Quicksand,sans-serif;margin:4px 0 12px}
+.pillars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;text-align:center;margin-top:12px}
+.pillars a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink);text-decoration:none}
+.pillars i{width:48px;height:48px;border-radius:16px;background:var(--pink);display:grid;place-items:center}
+.pillars svg{width:22px;height:22px;fill:none;stroke:var(--mag);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="view on" id="v-hoje">
+<p class="k" id="today"></p>
+<h1 class="big">Oi, Ana. Como está sua energia hoje?</h1>
+<div class="row" id="energy" role="group" aria-label="Energia de hoje"><button class="chip" data-e="0">Pouca</button><button class="chip on" data-e="1">Média</button><button class="chip" data-e="2">Muita</button></div>
+<p class="note">Conteúdo de exemplo, para mostrar como o app funcionaria.</p>
+<div class="card dose">
+<span>Sua dose de fluxo</span><h2 id="d-t"></h2><p id="d-p"></p>
+<div class="timer" id="tm">15:00</div>
+<div class="row"><button class="btn" id="tgo">Começar</button><button class="btn ghost" id="trs">Zerar</button></div>
+<svg viewBox="0 0 170 120" aria-hidden="true"><path d="M10 90c30-50 60-50 80-20s50 30 70-30" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></svg>
+</div>
+<div class="card">
+<h3 style="font-size:19px">Recupere sua menina interior</h3>
+<p class="k" style="margin-top:4px">Um pouco de cada coisa, no seu ritmo.</p>
+<div class="pillars">
+<a href="#diario"><i><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M10 8h5M10 12h5"/></svg></i>Escrever</a>
+<a href="#ler"><i><svg viewBox="0 0 24 24"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 7v14"/></svg></i>Ler</a>
+<a href="#pintar"><i><svg viewBox="0 0 24 24"><path d="M18 3l3 3-11 11H7v-3z"/><path d="M4 21c2 0 3-1 3-3"/></svg></i>Pintar</a>
+<a href="#mover"><i><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M8 21l3-6 3 3v3M7 12l3-4h4l2 4M10 8l1 7"/></svg></i>Mover</a>
+<a href="#ouvir"><i><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></i>Ouvir</a>
+<a href="#juntas"><i><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-4 4-5 6-5s5 1 6 5M12 20c1-4 2-5 4-5s5 1 6 5"/></svg></i>Crescer</a>
+</div>
+</div>
+<h2 class="sec">Do blog da Fabi</h2>
+<div class="card" id="homeblog"></div>
+<a class="card" href="#planos" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--pink);border:0"><div><b style="font-family:Quicksand,sans-serif;font-size:18px">Seja uma fundadora</b><div class="k" style="margin:2px 0 0">R$ 29 por mês, com o preço garantido para sempre</div></div><span class="btn mag" style="display:grid;place-items:center">Ver planos</span></a>
+<h2 class="sec">Para hoje</h2>
+<div class="card">
+<a class="item" href="#ler"><div class="th" style="background:var(--ink)"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2-3-2-6-3-10-2z"/></svg></div><div><b>Livro do mês: Autocompaixão</b><span>Kristin Neff · página 64</span></div><span>›</span></a>
+<a class="item" href="#ouvir"><div class="th" style="background:var(--pink)"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--mag)" stroke-width="1.8" stroke-linecap="round"><path d="M6 15V9M10 18V6M14 15V9M18 17V7"/></svg></div><div><b>Playlist: para criar sem pressa</b><span>42 minutos</span></div><span>›</span></a>
+<a class="item" href="#juntas"><div class="th" style="background:var(--mag)"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/></svg></div><div><b>Ateliê ao vivo</b><span>Quinta, 18/12, às 20h</span></div><span>›</span></a>
+<a class="item" href="#loja"><div class="th" style="background:var(--sand)"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M4 8h16l-1 13H5z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg></div><div><b>Loja</b><span>Diários, livros de colorir e planners</span></div><span>›</span></a>
+</div>
+</section>
+
+<style>
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:14px;font-size:16px;resize:vertical}
+.mood{display:flex;gap:6px;flex-wrap:wrap}
+.mood button{background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:700;padding:0 14px;color:var(--soft)}
+.mood button.on{background:var(--mag);color:#fff;border-color:var(--mag)}
+.entry{border-top:1px solid var(--line);padding:12px 0}
+.entry:first-child{border:0;padding-top:0}
+.entry small{color:var(--soft)}
+</style>
+<section class="view" id="v-diario">
+<p class="k">Meu diário · só você vê</p>
+<h1 class="big">O que te fez bem hoje, mesmo que pouco?</h1>
+<div class="card">
+<label for="dtx" class="k">Escreva do seu jeito</label>
+<textarea id="dtx" placeholder="O café ainda estava quente quando sentei para pintar..."></textarea>
+<p class="k" style="margin-top:14px">Como você estava antes de criar?</p><div class="mood" data-m="a"></div>
+<p class="k" style="margin-top:12px">E depois?</p><div class="mood" data-m="d"></div>
+<p class="k" style="margin-top:12px">Ciclo (opcional)</p>
+<div class="row" id="cyc"><button class="chip">Menstruação</button><button class="chip">Folicular</button><button class="chip">Ovulação</button><button class="chip">Lútea</button></div>
+<div class="row" style="margin-top:16px"><button class="btn mag" id="dsv">Guardar</button></div>
+</div>
+<h2 class="sec">Seus padrões</h2>
+<div class="card">
+<p style="margin:0 0 10px">Nas últimas duas semanas, o que mais te acalmou:</p>
+<b>Pintar</b><div class="bar"><i style="width:82%"></i></div>
+<b>Ler antes de dormir</b><div class="bar"><i style="width:64%"></i></div>
+<b>Escrever</b><div class="bar"><i style="width:41%"></i></div>
+<p class="note" style="margin:0">Exemplo de como o diário mostraria os padrões com o tempo.</p>
+</div>
+<h2 class="sec">Dias anteriores</h2>
+<div class="card" id="dlist"></div>
+</section>
+
+<style>
+.cover{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center}
+.moments{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.moments button{flex:none;scroll-snap-align:start}
+</style>
+<section class="view" id="v-ler">
+<div class="tog"><a class="chip on" href="#ler" style="display:grid;place-items:center;text-decoration:none">Livros</a><a class="chip" href="#blog" style="display:grid;place-items:center;text-decoration:none;border:0;background:none">Blog da Fabi</a></div>
+<h1 class="big">Ler também é desacelerar</h1>
+<div class="card cover">
+<svg viewBox="0 0 104 146" aria-label="Capa do livro do mês"><rect x="4" y="4" width="96" height="138" rx="6" fill="var(--ink)"/><rect x="4" y="4" width="10" height="138" fill="#fff" opacity=".08"/><path d="M24 70c14-18 28-18 38-4s24 14 32-6" fill="none" stroke="var(--mag)" stroke-width="7" stroke-linecap="round"/><path d="M28 108h50M34 118h38" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>
+<div><p class="k">Clube do livro de dezembro</p><h3 style="font-size:22px">Autocompaixão</h3><p class="k">Kristin Neff</p>
+<div class="bar"><i style="width:28%"></i></div><p class="k">Página 64 · conversa em 28/12</p>
+<button class="btn" id="rgo">Ler por 10 min</button> <span id="rtm" class="k"></span></div>
+</div>
+<h2 class="sec">Para o seu momento</h2>
+<div class="moments" id="moments"></div>
+<h2 class="sec">O que esse livro me ensinou</h2>
+<div class="card" id="rlist"></div>
+<p class="note">Resumos escritos pela Fabi. Tempos de leitura de exemplo.</p>
+</section>
+
+<style>
+.pal{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pal button{width:42px;height:42px;min-height:42px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.pal button.on{box-shadow:0 0 0 3px var(--ink)}
+#color svg{width:100%;height:auto;background:#fff;border-radius:18px;touch-action:manipulation}
+#color [data-f]{cursor:pointer;stroke:#1d1a1d;stroke-width:2;stroke-linejoin:round}
+</style>
+<section class="view" id="v-pintar">
+<p class="k">Pintar</p>
+<h1 class="big">Pinte sem precisar ficar bonito</h1>
+<div class="card" id="color">
+<svg viewBox="0 0 300 300" aria-label="Desenho para colorir: vaso de flores">
+<rect data-f x="0" y="0" width="300" height="300" fill="#fff"/>
+<path data-f d="M95 200h110l-14 80h-82z" fill="#fff"/>
+<path data-f d="M88 190h124v14H88z" fill="#fff"/>
+<path d="M150 190V110M150 150c-20-10-34-30-36-56M150 160c22-8 36-26 40-50" fill="none" stroke="#1d1a1d" stroke-width="2"/>
+<path data-f d="M128 120c-18 4-30-6-30-20 16-2 28 6 30 20z" fill="#fff"/>
+<path data-f d="M172 128c18 2 28-10 26-24-16 0-26 10-26 24z" fill="#fff"/>
+<path data-f d="M150 72c-8-20 8-30 0-46 14 8 16 30 0 46zM162 84c20-8 30 8 46 0-8 14-30 16-46 0zM150 96c8 20-8 30 0 46-14-8-16-30 0-46zM138 84c-20 8-30-8-46 0 8-14 30-16 46 0z" fill="#fff"/>
+<circle data-f cx="150" cy="84" r="12" fill="#fff"/>
+<circle data-f cx="114" cy="94" r="9" fill="#fff"/><circle data-f cx="190" cy="104" r="9" fill="#fff"/>
+<path data-f d="M20 282c40-34 70-34 110 0z" fill="#fff"/><path data-f d="M170 282c40-28 70-28 110 0z" fill="#fff"/>
+</svg>
+<div class="pal" id="pal" role="group" aria-label="Cores"></div>
+<div class="row"><button class="btn alt" id="cundo">Desfazer</button><button class="btn alt" id="cclr">Limpar</button></div>
+</div>
+<h2 class="sec">Hobby do mês: colagem</h2>
+<div class="card"><p style="margin:0">Quatro semanas, 15 minutos por vez. Revistas velhas, tesoura, cola e um caderno.</p><div class="bar"><i style="width:50%"></i></div><p class="k" style="margin:0">Semana 2 de 4</p></div>
+<h2 class="sec">Para imprimir</h2>
+<div class="card" id="prints"></div>
+</section>
+
+<style>
+.mv{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mv:first-child{border:0;padding-top:0}
+.mv .th{width:64px;height:64px;border-radius:16px}
+.mv b{display:block}
+.mv span{font-size:13px;color:var(--soft)}
+.mv button{padding:0 16px;font-weight:700}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:10px}
+.week div{font-size:12px;color:var(--soft)}
+.week i{display:block;width:34px;height:34px;margin:4px auto 0;border-radius:50%;background:var(--sand)}
+.week i.on{background:var(--mag)}
+.now{background:var(--pink);border:0}
+.now .timer{color:var(--mag)}
+</style>
+<section class="view" id="v-mover">
+<p class="k">Mover</p>
+<h1 class="big">Movimento possível, sem cobrança</h1>
+<div class="row" id="mtime" role="group" aria-label="Quanto tempo você tem"><button class="chip on" data-m="5">5 min</button><button class="chip" data-m="10">10 min</button><button class="chip" data-m="15">15 min</button></div>
+<p class="note">Escolha quanto tempo você tem hoje. Qualquer um conta.</p>
+<div class="card now" id="mnow" hidden><p class="k" id="mname"></p><div class="timer" id="mtm"></div><div class="row"><button class="btn mag" id="mgo">Pausar</button><button class="btn alt" id="mstop">Encerrar</button></div></div>
+<div class="card" id="mlist"></div>
+<h2 class="sec">Sua semana</h2>
+<div class="card"><p style="margin:0">Dias em que você se mexeu. Sem meta e sem sequência: é só para você enxergar.</p>
+<div class="week" id="week"></div></div>
+<h2 class="sec">Com quem entende</h2>
+<div class="card">
+<div class="item"><div class="th" style="background:var(--ink)"></div><div><b>Yoga suave com a instrutora convidada</b><span>Aula ao vivo · primeira segunda do mês</span></div><span>›</span></div>
+<div class="item"><div class="th" style="background:var(--mag)"></div><div><b>Alongamento para quem trabalha sentada</b><span>Vídeo · educadora física convidada</span></div><span>›</span></div>
+</div>
+<p class="note">Respeite os limites do seu corpo. Se sentir dor ou tiver alguma condição de saúde, converse com um profissional antes. Práticas e convidadas de exemplo.</p>
+</section>
+
+<style>
+.breath{display:grid;place-items:center;padding:18px 0 10px}
+.ball{width:150px;height:150px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:var(--mag);font:700 20px Quicksand,sans-serif;transform:scale(.7)}
+.ball.go{animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.7)}50%{transform:scale(1)}}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pl .card{margin:0;padding:12px}
+.pl b{display:block;margin-top:8px}
+.pl span{font-size:13px;color:var(--soft)}
+.vid{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.vid:first-child{border:0;padding-top:0}
+.vid .tb{aspect-ratio:16/10;border-radius:12px;display:grid;place-items:center}
+.vid span{font-size:13px;color:var(--soft)}
+</style>
+<section class="view" id="v-ouvir">
+<p class="k">Ouvir</p>
+<h1 class="big">Músicas, vídeos e uma pausa</h1>
+<div class="card"><p class="k" style="text-align:center">Pausa de um minuto</p><div class="breath"><div class="ball" id="ball">pronta?</div></div>
+<div class="row" style="justify-content:center"><button class="btn mag" id="bgo">Respirar comigo</button></div></div>
+<h2 class="sec">Músicas que motivam</h2>
+<div class="pl" id="pls"></div>
+<p class="note">As playlists abrem no Spotify.</p>
+<h2 class="sec">Vídeos que me salvam</h2>
+<div class="card" id="vids"></div>
+<p class="note">Aqui entram os canais e vídeos que a Fabi indica. Espaços de exemplo.</p>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gal div{aspect-ratio:1;border-radius:14px}
+.post{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.post:first-child{border:0;padding-top:0}
+.post p{margin:2px 0 0}
+</style>
+<section class="view" id="v-juntas">
+<p class="k">Juntas</p>
+<h1 class="big">Um espaço seguro, nosso</h1>
+<div class="card"><p class="k">Desafio de dezembro</p><h3 style="font-size:22px">20 dias de respiro</h3><div class="bar"><i style="width:55%"></i></div><p class="k" style="margin:0">Dia 11 de 20 · 186 mulheres participando</p></div>
+<div class="card"><p class="k">Próximo encontro</p><h3 style="font-size:20px">Ateliê ao vivo</h3><p style="margin:4px 0 0;color:var(--soft)">Quinta, 18/12, às 20h. Cada uma cria o seu, quase em silêncio, juntas.</p></div>
+<h2 class="sec">Galeria sem curtidas</h2>
+<div class="gal" id="gal"></div>
+<h2 class="sec">Conversa</h2>
+<div class="card" id="posts"></div>
+<p class="note">Nomes e mensagens de exemplo.</p>
+</section>
+
+<style>
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pink);color:var(--mag);margin-bottom:8px}
+.feat{background:var(--ink);border:0;color:var(--bg);position:relative;overflow:hidden}
+.feat h3{color:var(--bg);font-size:22px;margin:4px 0 8px;max-width:18ch}
+.feat p{margin:0;opacity:.85}
+.feat svg{position:absolute;right:-24px;top:-10px;width:160px;opacity:.5}
+.post2{display:block;padding:14px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;cursor:pointer;background:none;width:100%;text-align:left;border-radius:0;min-height:auto}
+.post2:first-child{border:0;padding-top:0}
+.post2 b{display:block;font:700 17px/1.3 Quicksand,sans-serif;margin:4px 0 2px}
+.post2 span{font-size:13px;color:var(--soft)}
+.cat{font-size:12px;font-weight:700;color:var(--mag)}
+#article h2{font-size:26px;margin:6px 0 6px}
+#article p{margin:0 0 12px}
+</style>
+<section class="view" id="v-blog">
+<div class="tog"><a class="chip" href="#ler" style="display:grid;place-items:center;text-decoration:none;border:0;background:none">Livros</a><a class="chip on" href="#blog" style="display:grid;place-items:center;text-decoration:none">Blog da Fabi</a></div>
+<h1 class="big">O que eu vivo, leio e aprendo</h1>
+<div class="moments" id="bcats" role="group" aria-label="Temas"></div>
+<div id="article" class="card" hidden></div>
+<a class="card feat" id="bfeat" href="#blog"></a>
+<div class="card" id="blist"></div>
+<p class="note">Este é um blog pessoal: relatos, leituras e o que tem funcionado para mim. Não é indicação médica nem substitui acompanhamento profissional. Títulos de exemplo.</p>
+</section>
+
+<style>
+.tog{display:inline-flex;background:var(--sand);border-radius:999px;padding:4px;margin-bottom:16px}
+.tog button{padding:0 18px;font-weight:700;color:var(--soft);background:none}
+.tog button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.plan{position:relative}
+.plan.f{background:var(--mag);border:0;color:#fff}
+.plan.f h3,.plan.f .pr{color:#fff}
+.plan.f .k,.plan.f li{color:rgba(255,255,255,.9)}
+.plan h3{font-size:22px}
+.pr{font:700 34px/1 Quicksand,sans-serif;margin:10px 0 2px;color:var(--ink)}
+.pr small{font-size:15px;font-weight:600}
+.plan ul{margin:12px 0 16px;padding:0;list-style:none}
+.plan li{padding:5px 0 5px 26px;position:relative;font-size:15px}
+.plan li::before{content:"";position:absolute;left:4px;top:12px;width:12px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);color:var(--mag)}
+.plan.f li::before{color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pink);color:var(--mag);margin-bottom:8px}
+.plan.f .tag{background:#fff}
+.plan .btn{width:100%}
+.plan.f .btn{background:#fff;color:var(--mag2)}
+#pmsg{text-align:center}
+</style>
+<section class="view" id="v-planos">
+<p class="k">Planos</p>
+<h1 class="big">Escolha como quer caminhar com a gente</h1>
+<div class="tog" id="ptog" role="group" aria-label="Forma de pagamento"><button class="on" data-p="m">Mensal</button><button data-p="a">Anual · 2 meses grátis</button></div>
+<div id="plans"></div>
+<p class="note" id="pmsg">Ao escolher, o pagamento abriria numa página segura do gateway. Neste protótipo, nada é cobrado.</p>
+<p class="note">Cancele quando quiser. O Fluxo Criativo é um espaço de apoio e troca e não substitui acompanhamento profissional.</p>
+</section>
+
+<section class="view" id="v-loja">
+<p class="k">Loja</p>
+<h1 class="big">Materiais para criar em casa</h1>
+<div class="card" id="shop"></div>
+<p class="note">Produtos e preços de exemplo.</p>
+</section>
+
+</main>
+<nav id="nav" aria-label="Abas"></nav>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ic={hoje:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',diario:'<path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M10 8h5M10 12h5"/>',ler:'<path d="M2 5c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2-3-2-6-3-10-2z"/><path d="M12 7v14"/>',pintar:'<path d="M18 3l3 3-11 11H7v-3z"/><path d="M4 21c2 0 3-1 3-3"/>',ouvir:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',juntas:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-4 4-5 6-5s5 1 6 5M12 20c1-4 2-5 4-5s5 1 6 5"/>',loja:'<path d="M4 8h16l-1 13H5z"/><path d="M8 8a4 4 0 0 1 8 0"/>'};
+const names={hoje:'Hoje',diario:'Diário',ler:'Ler',pintar:'Pintar',mover:'Mover',ouvir:'Ouvir',juntas:'Juntas'};
+ic.mover='<circle cx="13" cy="4" r="2"/><path d="M8 21l3-6 3 3v3M7 12l3-4h4l2 4M10 8l1 7"/>';
+$('#nav').innerHTML=Object.keys(names).map(k=>`<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24">${ic[k]}</svg>${names[k]}</a>`).join('');
+function show(){const v=(location.hash||'#hoje').slice(1);const id=(names[v]||['planos','loja','blog'].includes(v))?v:'hoje';const nv=id==='blog'?'ler':id;$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+id));$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===nv));window.scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+{const t=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#today').textContent=t.charAt(0).toUpperCase()+t.slice(1)}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const pick=(box,el)=>[...box.children].forEach(b=>b.classList.toggle('on',b===el));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const doses=[['Colorir ouvindo música','Escolha o vaso de flores na aba Pintar. Não precisa terminar.'],['Uma página de colagem','Recorte três imagens que te chamem atenção e cole sem pensar muito.'],['Uma carta para a sua menina','Escreva para você aos 8 anos. Conte uma coisa boa que aconteceu hoje.']];
+let en=1;const dose=()=>{$('#d-t').textContent=doses[en][0];$('#d-p').textContent=doses[en][1]};dose();
+$('#energy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;en=+b.dataset.e;pick($('#energy'),b);dose()});
+let left=900,tid=null;
+$('#tgo').addEventListener('click',()=>{if(tid){clearInterval(tid);tid=null;$('#tgo').textContent='Continuar';return}$('#tgo').textContent='Pausar';tid=setInterval(()=>{left--;$('#tm').textContent=fmt(left);if(left<=0){clearInterval(tid);tid=null;left=900;$('#tm').textContent='Feito!';$('#tgo').textContent='Começar'}},1000)});
+$('#trs').addEventListener('click',()=>{clearInterval(tid);tid=null;left=900;$('#tm').textContent='15:00';$('#tgo').textContent='Começar'});
+
+const moods=['Exausta','Ansiosa','Ok','Calma','Leve'];
+$$('.mood').forEach(m=>{m.innerHTML=moods.map(x=>`<button>${x}</button>`).join('');m.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(m,b)})});
+$('#cyc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick($('#cyc'),b.classList.contains('on')?null:b)});
+let saved=[];try{saved=JSON.parse(localStorage.getItem('fluxo-diario')||'[]')}catch(e){}
+const sample=[{d:'10 de dezembro',t:'Pintei o vaso enquanto o arroz cozinhava. Foram 10 minutos e parei de pensar no e-mail.',a:'Ansiosa',p:'Calma'},{d:'9 de dezembro',t:'Li no ônibus em vez de abrir o Instagram.',a:'Exausta',p:'Ok'}];
+const list=()=>{$('#dlist').innerHTML=[...saved,...sample].map(x=>`<div class="entry"><small>${esc(x.d)}${x.a?' · '+esc(x.a)+' → '+esc(x.p):''}</small><div>${esc(x.t)}</div></div>`).join('')};list();
+$('#dsv').addEventListener('click',()=>{const t=$('#dtx').value.trim();if(!t)return;const g=k=>{const b=$(`.mood[data-m="${k}"] .on`);return b?b.textContent:''};saved.unshift({d:new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'}),t,a:g('a'),p:g('d')});try{localStorage.setItem('fluxo-diario',JSON.stringify(saved))}catch(e){}$('#dtx').value='';list();$('#dsv').textContent='Guardado';setTimeout(()=>$('#dsv').textContent='Guardar',1500)});
+
+$('#moments').innerHTML=['Quando o trabalho engoliu tudo','Para voltar a sonhar','10 minutos antes de dormir','Para recomeçar'].map((x,i)=>`<button class="chip${i?'':' on'}">${x}</button>`).join('');
+$('#moments').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick($('#moments'),b)});
+$('#rlist').innerHTML=[['Burnout','Emily e Amelia Nagoski','8 min','var(--mag)'],['Sociedade do cansaço','Byung-Chul Han','6 min','var(--ink)'],['Autocompaixão','Kristin Neff','7 min','var(--pink)']].map(b=>`<div class="item"><div class="th" style="background:${b[3]};height:66px;border-radius:6px"></div><div><b>${b[0]}</b><span>${b[1]}</span></div><span>${b[2]}</span></div>`).join('');
+let rl=600,rid=null;$('#rgo').addEventListener('click',()=>{if(rid){clearInterval(rid);rid=null;$('#rgo').textContent='Continuar';return}$('#rgo').textContent='Pausar';rid=setInterval(()=>{rl--;$('#rtm').textContent=fmt(rl);if(rl<=0){clearInterval(rid);rid=null;rl=600;$('#rtm').textContent='Boa leitura!';$('#rgo').textContent='Ler por 10 min'}},1000)});
+
+const cols=['#c2287f','#e98bbb','#f8dfec','#1d1a1d','#8d8590','#f2ede9','#f4c9a8','#a8c3b5'];let cur=cols[0];const hist=[];
+$('#pal').innerHTML=cols.map((c,i)=>`<button style="background:${c}" aria-label="Cor ${i+1}" data-c="${c}"${i?'':' class="on"'}></button>`).join('');
+$('#pal').addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;cur=c;pick($('#pal'),e.target)});
+$('#color svg').addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t)return;hist.push([t,t.getAttribute('fill')]);t.setAttribute('fill',cur)});
+$('#cundo').addEventListener('click',()=>{const h=hist.pop();if(h)h[0].setAttribute('fill',h[1])});
+$('#cclr').addEventListener('click',()=>{$$('#color [data-f]').forEach(p=>p.setAttribute('fill','#fff'));hist.length=0});
+$('#prints').innerHTML=[['Livro de colorir: flores e café','12 páginas'],['Diário de 7 dias sem meta','7 páginas'],['Cartões de pergunta do dia','30 cartões']].map(p=>`<div class="item"><div class="th" style="background:var(--pink)"></div><div><b>${p[0]}</b><span>${p[1]} · PDF</span></div><button class="btn alt" style="padding:0 16px">Baixar</button></div>`).join('');
+
+let bt=null,bi=null;$('#bgo').addEventListener('click',()=>{const b=$('#ball');if(bt){clearTimeout(bt);clearInterval(bi);bt=null;b.classList.remove('go');b.textContent='pronta?';$('#bgo').textContent='Respirar comigo';return}b.classList.add('go');$('#bgo').textContent='Parar';let s=0;const say=()=>{b.textContent=(s%8)<4?'inspira':'solta';s++};say();bi=setInterval(say,1000);bt=setTimeout(()=>{clearInterval(bi);b.classList.remove('go');b.textContent='feito';bt=null;$('#bgo').textContent='Respirar de novo'},60000)});
+const wav='<path d="M12 50c16-26 30-26 42-6s28 22 46-14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>';
+$('#pls').innerHTML=[['Para criar sem pressa','42 min','var(--mag)'],['Para ler','58 min','var(--ink)'],['Para dormir','35 min','var(--mag2)'],['Manhã leve','30 min','#d86aa6']].map(p=>`<div class="card"><svg viewBox="0 0 120 76" aria-hidden="true" style="width:100%;display:block"><rect width="120" height="76" rx="12" fill="${p[2]}"/>${wav}</svg><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+const play='<svg viewBox="0 0 24 24" width="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M10 8l6 4-6 4z" fill="#c2287f"/></svg>';
+$('#vids').innerHTML=[['Canal que me ensinou a desacelerar','Indicação da Fabi','var(--ink)'],['Vídeo para quando a semana pesar','Indicação da Fabi','var(--mag)'],['Rotina de domingo lento','Indicação da Fabi','var(--pink)']].map(v=>`<div class="vid"><div class="tb" style="background:${v[2]}">${play}</div><div><b>${v[0]}</b><br><span>${v[1]}</span></div></div>`).join('');
+
+$('#gal').innerHTML=['var(--mag)','var(--pink)','var(--ink)','#e98bbb','#f4c9a8','var(--sand)'].map((c,i)=>`<div style="background:${c};background-image:radial-gradient(circle at ${30+i*8}% ${40+i*5}%,rgba(255,255,255,.45) 0 16%,transparent 17%)"></div>`).join('');
+$('#posts').innerHTML=[['M','Marina','Fiz a colagem da semana 2 no intervalo do almoço. Ficou torta e eu gostei.'],['J','Juliana','Alguém mais começou o livro do mês? Já sublinhei metade.'],['C','Carla','Primeira vez em meses que fiquei 15 minutos sem olhar o celular.']].map(p=>`<div class="post"><span class="av">${p[0]}</span><div><b>${p[1]}</b><p>${p[2]}</p></div></div>`).join('');
+const plans=[{n:'Fundadoras',f:1,tag:'Para as primeiras 50',m:29,a:290,i:['Tudo do plano Completo','Preço garantido para sempre, enquanto a assinatura estiver ativa','Seu nome no mural das fundadoras','Ajuda a decidir o que entra no app'],b:'Quero ser fundadora'},{n:'Essencial',m:39,a:390,i:['Dose de fluxo do dia','Meu diário e meus padrões','Leituras, resumos e playlists','Vídeos que me salvam','Comunidade e desafio do mês'],b:'Começar no Essencial'},{n:'Completo',tag:'Mais encontros',m:67,a:670,i:['Tudo do Essencial','Ateliê ao vivo todo mês','Encontros do clube do livro','Materiais para imprimir todo mês','Encontros com profissionais convidadas'],b:'Começar no Completo'}];
+let per='m';const money=v=>'R$ '+v.toLocaleString('pt-BR');
+const drawPlans=()=>{$('#plans').innerHTML=plans.map(p=>`<div class="card plan${p.f?' f':''}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<h3>${p.n}</h3><div class="pr">${money(per==='m'?p.m:p.a)}<small>${per==='m'?' por mês':' por ano'}</small></div><div class="k">${per==='m'?'ou '+money(p.a)+' por ano':'equivale a '+money(Math.round(p.a/12))+' por mês'}</div><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${p.f?'':' mag'}" data-n="${p.n}">${p.b}</button></div>`).join('')};drawPlans();
+const cats=['Todos','Burnout e ansiedade','Endometriose','Rotina possível','Casa e vida a dois','Leituras'];
+const posts=[['Burnout e ansiedade','Cansaço que não passa com uma noite de sono','7 min'],['Rotina possível','Uma rotina que cabe numa semana cheia','5 min'],['Endometriose','Endometriose: onde buscar informação confiável','6 min'],['Burnout e ansiedade','Ansiedade de domingo à noite: o que tem me ajudado','4 min'],['Casa e vida a dois','Arrumar a casa nova sem pressa','6 min'],['Leituras','5 livros para quando o trabalho engoliu tudo','8 min']];
+let cat='Todos';
+const row=(p,i)=>`<button class="post2" data-i="${i}"><span class="cat">${p[0]}</span><b>${p[1]}</b><span>por Fabi · ${p[2]} de leitura</span></button>`;
+const drawBlog=()=>{const l=posts.map((p,i)=>[p,i]).filter(([p])=>cat==='Todos'||p[0]===cat);const f=l[0];$('#bfeat').innerHTML=f?`<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M10 70c24-40 50-40 66-14s40 24 70-26" fill="none" stroke="var(--mag)" stroke-width="12" stroke-linecap="round"/></svg><span class="cat" style="color:#f3a9cf">${f[0][0]}</span><h3>${f[0][1]}</h3><p>por Fabi · ${f[0][2]} de leitura</p>`:'';$('#bfeat').dataset.i=f?f[1]:'';$('#blist').innerHTML=l.slice(1).map(([p,i])=>row(p,i)).join('')||'<p class="k" style="margin:0">Mais textos em breve.</p>'};
+$('#bcats').innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}">${c}</button>`).join('');
+$('#bcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;pick($('#bcats'),b);$('#article').hidden=true;drawBlog()});
+const openPost=i=>{const p=posts[i];$('#article').hidden=false;$('#article').innerHTML=`<span class="cat">${p[0]}</span><h2>${p[1]}</h2><p class="k">por Fabi · ${p[2]} de leitura</p><p>Aqui entra o texto da Fabi: uma cena real, o que ela viveu, o que leu sobre o tema e o que tem funcionado para ela.</p><p>Quando o assunto for técnico, o texto indica fontes confiáveis ou traz uma profissional convidada.</p><button class="btn alt" id="aclose">Voltar para a lista</button>`;$('#aclose').addEventListener('click',()=>{$('#article').hidden=true});window.scrollTo(0,0)};
+$('#blist').addEventListener('click',e=>{const b=e.target.closest('.post2');if(b)openPost(+b.dataset.i)});
+$('#bfeat').addEventListener('click',e=>{e.preventDefault();const i=$('#bfeat').dataset.i;if(i!=='')openPost(+i)});
+drawBlog();
+$('#homeblog').innerHTML=posts.slice(0,2).map(row).join('');
+$('#homeblog').addEventListener('click',e=>{const b=e.target.closest('.post2');if(!b)return;location.hash='blog';setTimeout(()=>openPost(+b.dataset.i),0)});
+
+const moves={5:[['Alongar na cadeira','Pescoço, ombros e costas, sem levantar','var(--pink)'],['Respirar e soltar os ombros','Para o meio do expediente','var(--sand)']],10:[['Yoga suave para dormir','Deitada, sem esforço','var(--ink)'],['Dançar uma música inteira','Sozinha na sala, do seu jeito','var(--mag)']],15:[['Caminhada ao sol','Sem fone, prestando atenção no caminho','#f4c9a8'],['Yoga para acordar o corpo','Movimentos lentos no tapete','var(--ink)']]};
+let mt=5,ml=0,mid=null;
+const drawMoves=()=>{$('#mlist').innerHTML=moves[mt].map((m,i)=>`<div class="mv"><div class="th" style="background:${m[2]}"></div><div><b>${m[0]}</b><span>${m[1]} · ${mt} min</span></div><button class="btn alt" data-i="${i}">Fazer</button></div>`).join('')};drawMoves();
+$('#mtime').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mt=+b.dataset.m;pick($('#mtime'),b);drawMoves()});
+const stopM=()=>{clearInterval(mid);mid=null;$('#mnow').hidden=true};
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearInterval(mid);ml=mt*60;$('#mname').textContent=moves[mt][+b.dataset.i][0];$('#mtm').textContent=fmt(ml);$('#mnow').hidden=false;$('#mgo').textContent='Pausar';mid=setInterval(()=>{ml--;$('#mtm').textContent=fmt(ml);if(ml<=0){clearInterval(mid);mid=null;$('#mtm').textContent='Feito!';const d=new Date().getDay();$$('#week i')[(d+6)%7].classList.add('on')}},1000)});
+$('#mgo').addEventListener('click',()=>{if(mid){clearInterval(mid);mid=null;$('#mgo').textContent='Continuar'}else if(ml>0){$('#mgo').textContent='Pausar';mid=setInterval(()=>{ml--;$('#mtm').textContent=fmt(ml);if(ml<=0){clearInterval(mid);mid=null;$('#mtm').textContent='Feito!'}},1000)}});
+$('#mstop').addEventListener('click',stopM);
+$('#week').innerHTML=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map((d,i)=>`<div>${d}<i class="${[0,2].includes(i)?'on':''}"></i></div>`).join('');
+$('#ptog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;pick($('#ptog'),b);drawPlans()});
+$('#plans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#pmsg').textContent='Você escolheu o plano '+b.dataset.n+' ('+(per==='m'?'mensal':'anual')+'). Aqui abriria o pagamento seguro.'});
+$('#shop').innerHTML=[['Diário de 30 dias sem meta','PDF para imprimir','R$ 19','var(--pink)'],['Livro de colorir: flores e café','24 desenhos','R$ 24','var(--mag)'],['Planner gentil 2027','Digital e impresso','R$ 37','var(--ink)'],['Kit papelaria Fluxo','Impresso · em breve','R$ 89','#e98bbb']].map(p=>`<div class="item"><div class="th" style="background:${p[3]};height:64px"></div><div><b>${p[0]}</b><span>${p[1]}</span></div><b style="color:var(--mag)">${p[2]}</b></div>`).join('');
+}
+</script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
