@@ -344,6 +344,43 @@ textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:
 <nav id="nav" aria-label="Abas"></nav>
 </div>
 
+<style>
+@media (min-width:900px){
+body{background:var(--bg)}
+.app{max-width:none;min-height:100vh;padding-left:260px;overflow:visible}
+.wave{position:fixed;left:auto;right:0;top:0;width:360px;opacity:.8}
+header{padding:28px 48px 8px;justify-content:flex-end;max-width:1180px}
+.logo{position:fixed;top:30px;left:32px;z-index:6}
+.logo b{font-size:30px}
+nav{top:0;bottom:0;left:0;transform:none;width:260px;max-width:none;height:100vh;grid-template-columns:1fr;grid-auto-rows:min-content;align-content:start;gap:4px;padding:130px 18px 24px;border-top:0;border-right:1px solid var(--line);background:var(--card)}
+nav a{flex-direction:row;justify-content:flex-start;gap:14px;font-size:15px;padding:12px 16px}
+nav svg{width:22px;height:22px}
+main{padding:0 48px 64px;max-width:1180px}
+.big{font-size:40px;max-width:22ch}
+.view.on{animation:none}
+.card{padding:22px}
+.dose{padding:34px 40px}
+.dose svg{width:260px;right:-10px;bottom:-20px}
+.dose h2{font-size:32px}
+.timer{font-size:46px}
+.pillars{grid-template-columns:repeat(6,minmax(0,110px));justify-content:start;gap:18px}
+.pl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal{grid-template-columns:repeat(6,minmax(0,1fr))}
+#plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+#plans .card{margin:0}
+#mlist,#rlist,#prints,#shop,#vids,#blist,#homeblog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+#mlist>*,#rlist>*,#prints>*,#shop>*,#vids>*,#blist>*,#homeblog>*{border-top:1px solid var(--line);padding-top:14px}
+#mlist>:nth-child(-n+2),#rlist>:nth-child(-n+2),#prints>:nth-child(-n+2),#shop>:nth-child(-n+2),#vids>:nth-child(-n+2),#blist>:nth-child(-n+2),#homeblog>:nth-child(-n+2){border-top:0;padding-top:0}
+#color{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+#color .pal{margin-top:0}
+.cover{grid-template-columns:150px minmax(0,1fr)}
+textarea{min-height:200px}
+.moments{flex-wrap:wrap;overflow:visible}
+}
+@media (min-width:1300px){
+#v-hoje .sec:first-of-type{margin-top:30px}
+}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

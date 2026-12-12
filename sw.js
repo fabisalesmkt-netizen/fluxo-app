@@ -1,6 +1,6 @@
 // Fluxo Criativo: guarda o app no celular para abrir mesmo sem internet.
 // Ao mudar qualquer arquivo do app, aumente o número da versão abaixo.
-const VERSION = 'fluxo-v1';
+const VERSION = 'fluxo-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
