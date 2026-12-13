@@ -263,6 +263,9 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 .ed-bar button{border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:600 13px "Nunito Sans",system-ui,sans-serif;background:#fff}
 .ed-c{min-height:320px;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:6px;outline:none;background:#fffdfb}
 .ed-c:empty::before{content:attr(data-ph);color:var(--mut)}
+.lock{width:16px;height:16px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round}
+.todo .lock{position:absolute;top:14px;right:14px}
+.lock.in{width:13px;height:13px}
 /* mais */
 .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .more a{background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 30px -18px rgba(125,31,82,.28)}
@@ -284,7 +287,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
  .h1,#v-inicio .h1{font-size:54px}
  .scroll{overflow:visible;flex-wrap:wrap;margin:0;padding:4px 0 14px}
  .dk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
- #plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+ #plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
  .feat{height:360px}
  .disc{width:260px;height:260px}
 }
@@ -299,8 +302,8 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <section class="view" id="v-inicio">
 <div class="dk2"><div>
 <div class="mono" id="today" style="color:var(--ink);margin-top:14px"></div>
-<h1 class="h1" style="margin-top:10px">Oi, <span id="hi-n">você</span>.<br>Bem-vinda ao <em>seu fluxo</em>!</h1>
-<div class="mono sub">o que der hoje já conta</div>
+<h1 class="h1" style="margin-top:10px">Oi, <span id="hi-n">você</span>.<br>Como está o <em>seu dia</em> hoje?</h1>
+<div class="mono sub">seu espaço para sair do piloto automático</div>
 <div style="margin-top:22px"><div class="row" style="justify-content:space-between"><b style="font-weight:600;font-size:14px">Como está sua energia?</b><span class="mono" style="font-size:9.5px">toque uma</span></div>
 <div class="row" id="energy" style="margin-top:10px" role="group" aria-label="Energia de hoje"><button class="pill" data-e="0">🌙 Pouca</button><button class="pill on" data-e="1">☁️ Média</button><button class="pill" data-e="2">☀️ Muita</button></div></div>
 <div class="pausa">
@@ -313,9 +316,9 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 </div><div>
 <div class="sec"><h2>Para <em>hoje</em></h2></div>
 <div class="scroll">
-<a class="card todo" href="#diario"><span class="t" style="background:var(--blush);color:var(--mag)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><b>Diário</b><small>O que ficou de hoje?</small></a>
+<a class="card todo" href="#diario" style="position:relative"><svg class="lock" viewBox="0 0 24 24" aria-label="Privado"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="t" style="background:var(--blush);color:var(--mag)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><b>Diário</b><small>Sua escrita terapêutica</small></a>
 <a class="card todo" href="#ler"><span class="t" style="background:#efe6f6;color:#7d4fa3"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></span><b>10 páginas</b><small>do livro do mês</small></a>
-<a class="card todo" href="#arte"><span class="t" style="background:#e6f0ea;color:var(--sage)"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span><b>Colorir</b><small>Tem mandala nova</small></a>
+<a class="card todo" href="#arte"><span class="t" style="background:#e6f0ea;color:var(--sage)"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span><b>Colorir</b><small>Tem desenho novo</small></a>
 
 </div>
 <div class="sec" style="margin-top:14px"><h2>Sua <em>semana</em></h2><span class="mono" id="mes"></span></div>
@@ -323,19 +326,19 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 </div></div>
 
 <div class="dk2" style="margin-top:22px"><div>
-<div class="card quote"><div class="mono" style="color:#e9a9c6">bilhete da fabi</div><p>“Hoje eu tomei o café ainda quente. Parece pouco, mas levei <em>26 anos</em> pra conseguir.”</p><div class="mono" style="margin-top:14px;color:#bba9af">da Fabi, pra você</div></div>
-<div class="sec"><h2>Do <em>Entre nós</em></h2><a href="#blog">ver todos</a></div>
+<div class="card quote"><div class="mono" style="color:#e9a9c6">recado do dia</div><p id="recado"></p></div>
+<div class="sec"><h2>Blog <em>Entre Nós</em></h2><a href="#blog">ver todos</a></div>
 <div id="homeblog"></div>
 </div><div>
-<div class="sec"><h2>Lendo <em>agora</em></h2><a href="#ler">estante</a></div>
+<div class="sec"><h2>Nossa <em>biblioteca</em></h2></div>
 <a class="card" href="#ler" style="display:flex;gap:16px;align-items:center"><span style="width:58px;height:84px;border-radius:6px 12px 12px 6px;background:linear-gradient(160deg,#a8c3b5,#5f8673);box-shadow:inset 4px 0 0 rgba(0,0,0,.12);flex:none"></span><span style="flex:1"><b style="font-weight:600">Autocompaixão</b><small style="display:block;font-size:12.5px;color:var(--mut)">Kristin Neff</small><span class="bar" style="display:block"><i style="width:28%"></i></span><span class="mono" style="display:block;margin-top:6px;font-size:9.5px">28% · tem resumo da fabi</span></span></a>
-<a class="card founder" href="#planos" style="margin-top:14px"><span><span class="mono" style="color:var(--wine)">turma fundadora</span><b style="display:block;font:400 22px Fraunces,serif;margin-top:4px">Entre para a <em>turma fundadora</em></b><small style="color:#6d5a61">R$ 29 por mês, e esse preço fica seu</small></span><span class="btn">Ver</span></a>
+<a class="card founder" href="#planos" style="margin-top:14px"><span><span class="mono" style="color:var(--wine)">primeira turma</span><b style="display:block;font:400 22px Fraunces,serif;margin-top:4px">Entre para a <em>primeira turma</em></b><small style="color:#6d5a61">R$ 19,90 por mês para as 50 primeiras. Depois, o valor passa para R$ 29/mês.</small></span><span class="btn">Ver</span></a>
 </div></div>
 </section>
 
 <!-- DIÁRIO -->
 <section class="view" id="v-diario">
-<div class="mono">meu diário · só você vê</div>
+<div class="mono" style="display:flex;align-items:center;gap:6px"><svg class="lock in" viewBox="0 0 24 24" aria-label="Privado"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>meu diário · só você lê</div>
 <h1 class="h1">O que te fez <em>bem</em> hoje?</h1>
 <div class="card" style="margin-top:20px">
 <label for="dtx" class="mono">pode escrever torto, ninguém vai ler</label>
@@ -366,7 +369,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 
 <!-- BLOG -->
 <section class="view" id="v-blog">
-<div class="row" style="justify-content:space-between"><div class="mono">o que eu vivi, li e testei</div><a class="mono" href="#painel" id="blog-painel" hidden style="color:var(--mag)">painel ✎</a></div>
+<div class="row" style="justify-content:flex-end"><a class="mono" href="#painel" id="blog-painel" hidden style="color:var(--mag)">painel ✎</a></div>
 <h1 class="h1">Entre <em>nós</em></h1>
 <div class="scroll" id="bcats" style="margin-top:18px;padding-bottom:4px" role="group" aria-label="Temas"></div>
 <div id="article" class="card" hidden style="margin-top:16px"></div>
@@ -374,7 +377,6 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <button class="feat" id="bfeat"></button>
 <div id="blist" style="margin-top:8px"></div>
 </div>
-<p class="note">Aqui eu conto o que vivi, li e testei. Não é orientação médica e não substitui acompanhamento profissional. Títulos de exemplo.</p>
 </section>
 
 <!-- COMUNIDADE -->
@@ -385,24 +387,22 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <div class="card ask"><div class="mono" style="color:#a8603a">pergunta da semana</div><h3 style="font-size:22px;margin-top:8px;line-height:1.2">Qual foi a melhor parte do seu dia até agora?</h3>
 <div class="row" style="justify-content:space-between;margin-top:14px"><span style="font-size:12.5px;color:var(--mut)">86 respostas</span><a class="oval" href="#comunidade" id="resp">responder</a></div></div>
 <div class="sec"><h2>Rodas</h2></div>
-<div class="rodas"><a class="roda" href="#comunidade"><span style="background:#efe6f6">📖</span><b>Leitura</b></a><a class="roda" href="#comunidade"><span style="background:#e6f0ea">🌿</span><b>Movimento</b></a><a class="roda" href="#comunidade"><span style="background:#fff3d9">🏡</span><b>Casa</b></a></div>
+<div class="rodas"><a class="roda" href="#comunidade"><span style="background:#efe6f6">📖</span><b>Leitura</b></a><a class="roda" href="#comunidade"><span style="background:#e6f0ea">🌿</span><b>Saúde</b></a><a class="roda" href="#comunidade"><span style="background:#fff3d9">🏡</span><b>Casa</b></a><a class="roda" href="#comunidade"><span style="background:#e6eef6">💼</span><b>Trabalho</b></a><a class="roda" href="#comunidade"><span style="background:#fde3ea">💞</span><b>Relacionamentos</b></a></div>
 <div class="card" style="margin-top:18px"><div class="mono">desafio de dezembro</div><h3 style="font-size:22px;margin-top:6px">20 almoços <em>sem tela</em></h3><div class="bar"><i style="width:55%"></i></div><div class="mono" style="margin-top:8px;font-size:9.5px">dia 11 de 20 · 186 participando</div></div>
 </div><div>
 <div class="sec" style="margin-top:6px"><h2>Conversa</h2></div>
 <div id="posts"></div>
 </div></div>
-<p class="note">Nomes e mensagens de exemplo. Aqui é troca entre mulheres, não terapia.</p>
 </section>
 
 <!-- ARTE TERAPIA -->
 <section class="view" id="v-arte">
-<div class="mono">sem precisar ser boa nisso</div>
 <h1 class="h1">Arte <em>terapia</em></h1>
 <div class="seg" id="aseg" role="tablist"><button class="on" data-a="colorir">Colorir</button><button data-a="desenhar">Desenhar</button></div>
 
 <div data-pane="colorir" style="margin-top:16px">
-<div class="dk2"><div class="card" style="padding:14px"><div id="mandala"></div>
-<div class="row" style="justify-content:space-between;margin-top:12px"><div class="pal" id="pal"></div><div class="row"><button class="mono" id="cundo">desfazer</button><button class="mono" id="cclr">limpar</button></div></div></div>
+<div class="dk2"><div class="card" style="padding:14px"><div class="scroll" id="cpick" style="margin:0 0 10px;padding:0 0 4px" role="group" aria-label="Escolha o desenho"></div><div id="mandala"></div>
+<div class="pal" id="pal" style="margin-top:12px"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="mono" id="cundo">desfazer</button><button class="mono" id="cclr">limpar</button></div></div>
 <div><div class="sec" style="margin-top:6px"><h2>Para <em>imprimir</em></h2></div><div class="card" id="prints"></div></div></div>
 </div>
 
@@ -416,7 +416,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 
 <!-- OUVIR -->
 <section class="view" id="v-ouvir">
-<div class="mono">pra tocar enquanto a vida acontece</div>
+<div class="mono">para desacelerar</div>
 <h1 class="h1">Ouvir</h1>
 <div style="margin-top:24px">
 <div class="dk2"><div style="text-align:center">
@@ -437,7 +437,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 
 <!-- EXERCÍCIOS -->
 <section class="view" id="v-exercicios">
-<div class="mono">o que o corpo topar hoje</div>
+<div class="mono">o que você conseguir hoje!</div>
 <h1 class="h1">Exercícios</h1>
 <div class="row" id="mtime" style="margin-top:18px" role="group" aria-label="Quanto tempo você tem"><button class="pill on" data-m="5">5 min</button><button class="pill" data-m="10">10 min</button><button class="pill" data-m="15">15 min</button></div>
 <div class="dk2"><div>
@@ -505,7 +505,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <a href="#lista"><span class="t" style="background:#fde3d6;color:#a8603a"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><b>Lista</b><small>Tarefas do dia a dia</small></a>
 <a href="#diario"><span class="t" style="background:#f8e1ea;color:var(--mag)"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></span><b>Diário</b><small>Só você lê</small></a>
 
-<a href="#planos" style="grid-column:1/-1;background:var(--ink);color:#fff"><span class="mono" style="color:#e9a9c6">turma fundadora</span><b style="color:#fff">Planos e <em style="color:#f2a3c6">assinatura</em></b><small style="color:#cbbcc1">R$ 29 por mês para as primeiras 50</small></a>
+<a href="#planos" style="grid-column:1/-1;background:var(--ink);color:#fff"><span class="mono" style="color:#e9a9c6">primeira turma</span><b style="color:#fff">Planos e <em style="color:#f2a3c6">assinatura</em></b><small style="color:#cbbcc1">R$ 19,90 por mês para as 50 primeiras</small></a>
 </div>
 </section>
 
@@ -542,7 +542,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <section class="view" id="v-planos">
 <div class="mono">planos</div>
 <h1 class="h1">Escolha o seu <em>plano</em></h1>
-<div class="seg" id="ptog" style="max-width:420px"><button class="on" data-p="m">Mensal</button><button data-p="a">Anual · 2 meses grátis</button></div>
+<div class="seg" id="ptog" style="max-width:460px"><button class="on" data-p="m">Mensal</button><button data-p="t">Trimestral</button><button data-p="a">Anual</button></div>
 <div id="plans" style="margin-top:18px"></div>
 <p class="note" id="pmsg">Ao escolher, o pagamento abriria numa página segura. Neste protótipo, nada é cobrado.</p>
 <p class="note">Cancele quando quiser. O seu fluxo criativo é um espaço de apoio e troca e não substitui acompanhamento profissional.</p>
@@ -578,7 +578,7 @@ const now=new Date();
 $('#hweek').innerHTML=['S','T','Q','Q','S','S','D'].map((d,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return `<div><div class="mono" style="font-size:10px">${d}</div><div class="d${i===dow?' on':''}">${x.getDate()}</div><i style="background:${i<dow?'var(--mag)':'transparent'}"></i></div>`}).join('')}
 
 // pausa do dia
-const doses=[[['seu momento de hoje · 5 min','Três linhas <em>à mão</em>','Pega qualquer papel e escreve três coisas que você viu hoje. Vale até a cor da caneca.'],['seu momento de hoje · 5 min','Uma música <em>inteira</em>','Escolhe uma que você ama e escuta do começo ao fim, sem fazer mais nada junto.']],[['seu momento de hoje · 10 min','Colorir <em>meia mandala</em>','Duas cores, metade do desenho. A outra metade fica pra amanhã.'],['seu momento de hoje · 10 min','Uma carta pra <em>você aos 8 anos</em>','Conta pra ela uma coisa boa que aconteceu essa semana.']],[['seu momento de hoje · 15 min','Uma página de <em>colagem</em>','Revista velha, tesoura e cola. Recorta o que chamar sua atenção, sem plano nenhum.'],['seu momento de hoje · 15 min','Dançar <em>três músicas</em>','Porta fechada, volume alto e ninguém olhando.']]];
+const doses=[[['seu momento de hoje · 5 min','Três linhas <em>à mão</em>','Pega qualquer papel e escreve três coisas que você viu hoje. Vale até a cor da caneca.'],['seu momento de hoje · 5 min','Uma música <em>inteira</em>','Escolhe uma que você ama e escuta do começo ao fim, sem fazer mais nada junto.']],[['seu momento de hoje · 10 min','Colorir <em>meia mandala</em>','Se reconecte com sua criança interior!'],['seu momento de hoje · 10 min','Uma carta pra <em>você aos 8 anos</em>','Conta pra ela uma coisa boa que aconteceu essa semana.']],[['seu momento de hoje · 15 min','Uma página de <em>colagem</em>','Revista velha, tesoura e cola. Recorta o que chamar sua atenção, sem plano nenhum.'],['seu momento de hoje · 15 min','Dançar <em>três músicas</em>','Porta fechada, volume alto e ninguém olhando.']]];
 let en=1,dv=0,left=0,tid=null;
 const dose=()=>{const d=doses[en][dv];$('#d-k').textContent=d[0];$('#d-t').innerHTML=d[1];$('#d-p').textContent=d[2];stopT()};
 const mins=()=>+doses[en][dv][0].match(/(\d+) min/)[1];
@@ -587,36 +587,51 @@ $('#energy').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('#tsw').addEventListener('click',()=>{dv=(dv+1)%2;dose()});
 $('#tgo').addEventListener('click',()=>{if(tid){clearInterval(tid);tid=null;$('#tgo').textContent='Continuar';return}if(!left)left=mins()*60;$('#tm').hidden=false;$('#tm').textContent=fmt(left);$('#tgo').textContent='Pausar';tid=setInterval(()=>{left--;$('#tm').textContent=fmt(left);if(left<=0){clearInterval(tid);tid=null;$('#tm').textContent='Feito! Viu? Coube.';$('#tgo').textContent='Começar'}},1000)});
 dose();
+// recado do dia
+const recados=['Respire fundo agora. Solte os ombros, destrave a mandíbula e lembre que você também merece descansar.','Antes de resolver o próximo problema, solte a tensão dos ombros e faça uma respiração profunda.','Você não precisa estar disponível o tempo todo. Você merece um momento só seu hoje.','Destrave a mandíbula, afaste os ombros das orelhas e respire fundo. O mundo pode esperar dois minutos.','Descansar não é prêmio por ter dado conta de tudo. É uma necessidade sua.'];
+{const d=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);$('#recado').textContent='“'+recados[d%recados.length]+'”'}
 
 // diário
 const moods=['Exausta','Ansiosa','Ok','Tranquila','Leve'];
 $$('.mood').forEach(m=>{m.innerHTML=moods.map(x=>`<button class="pill">${x}</button>`).join('');m.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(m,b)})});
 $('#cyc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick($('#cyc'),b.classList.contains('on')?null:b)});
-let saved=[];try{saved=JSON.parse(localStorage.getItem('fluxo-diario')||'[]')}catch(e){}
-const sample=[{d:'10 de dezembro',t:'Pintei enquanto o arroz cozinhava. Foram 10 minutos e parei de pensar no e-mail.',a:'Ansiosa',p:'Tranquila'},{d:'9 de dezembro',t:'Li no ônibus em vez de abrir o Instagram.',a:'Exausta',p:'Ok'}];
-const list=()=>{$('#dlist').innerHTML=[...saved,...sample].map(x=>`<div class="entry"><div class="mono" style="font-size:9.5px">${esc(x.d)}${x.a?' · '+esc(x.a)+' → '+esc(x.p):''}</div><div style="margin-top:4px">${esc(x.t)}</div></div>`).join('')};list();
-$('#dsv').addEventListener('click',()=>{const t=$('#dtx').value.trim();if(!t)return;const g=k=>{const b=$(`.mood[data-m="${k}"] .on`);return b?b.textContent:''};saved.unshift({d:new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long'}),t,a:g('a'),p:g('d')});try{localStorage.setItem('fluxo-diario',JSON.stringify(saved))}catch(e){}$('#dtx').value='';list();$('#dsv').textContent='Guardado';setTimeout(()=>$('#dsv').textContent='Guardar',1500)});
+let diarioRows=[];
+const list=()=>{$('#dlist').innerHTML=diarioRows.length?diarioRows.map(x=>`<div class="entry"><div class="row" style="justify-content:space-between"><span class="mono" style="font-size:9.5px">${esc(new Date(x.criado_em).toLocaleDateString('pt-BR',{day:'numeric',month:'long'}))}${x.antes?' · '+esc(x.antes)+' → '+esc(x.depois||''):''}${x.ciclo?' · '+esc(x.ciclo):''}</span><button class="mono" data-del="${x.id}" style="font-size:9px">apagar</button></div><div style="margin-top:4px;white-space:pre-wrap">${esc(x.texto)}</div></div>`).join(''):'<p class="note" style="margin:0">Suas páginas aparecem aqui. Só você consegue ler.</p>'};list();
+window.diarioRender=rows=>{diarioRows=rows||[];list()};
+$('#dlist').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!window.sbDiario)return;if(!confirm('Apagar essa página do diário?'))return;await window.sbDiario.del(b.dataset.del)});
+$('#dsv').addEventListener('click',async()=>{const t=$('#dtx').value.trim();if(!t)return;if(!window.sbDiario){$('#dsv').textContent='Sem internet agora';setTimeout(()=>$('#dsv').textContent='Guardar',2000);return}const g=k=>{const b=$(`.mood[data-m="${k}"] .on`);return b?b.textContent:null};const c=$('#cyc .on');$('#dsv').disabled=true;const r=await window.sbDiario.save({texto:t,antes:g('a'),depois:g('d'),ciclo:c?c.textContent:null});$('#dsv').disabled=false;if(r.error){$('#dsv').textContent='Não salvou, tenta de novo';setTimeout(()=>$('#dsv').textContent='Guardar',2500);return}$('#dtx').value='';$$('.mood .on,#cyc .on').forEach(b=>b.classList.remove('on'));$('#dsv').textContent='Guardado';setTimeout(()=>$('#dsv').textContent='Guardar',1500)});
 
 // ler
 $('#rlist').innerHTML=[['Burnout','Emily e Amelia Nagoski','8 min','linear-gradient(160deg,#f2bcd2,#c2287f)'],['Sociedade do cansaço','Byung-Chul Han','6 min','linear-gradient(160deg,#5b4a50,#2b1d22)'],['Autocompaixão','Kristin Neff','7 min','linear-gradient(160deg,#a8c3b5,#5f8673)']].map(b=>`<div class="item"><span class="th" style="background:${b[3]};height:70px;width:50px;border-radius:5px 10px 10px 5px"></span><span><b>${b[0]}</b><small>${b[1]}</small></span><span class="mono">${b[2]}</span></div>`).join('');
 let rl=600,rid=null;$('#rgo').addEventListener('click',()=>{if(rid){clearInterval(rid);rid=null;$('#rgo').textContent='Continuar';return}$('#rgo').textContent='Pausar';rid=setInterval(()=>{rl--;$('#rtm').textContent=fmt(rl);if(rl<=0){clearInterval(rid);rid=null;rl=600;$('#rtm').textContent='boa leitura!';$('#rgo').textContent='Ler por 10 min'}},1000)});
 
 // comunidade
-const msgs=[['M','Mariana','roda burnout · 2h','Hoje consegui almoçar longe do computador pela primeira vez em meses. Parece pouco, mas pra mim foi enorme.',48,12,'#cdb6e2,#7d4fa3'],['J','Juliana','roda leitura · 5h','Alguém mais começou o livro do mês? Já sublinhei metade.',21,8,'#f2bcd2,#c2287f'],['C','Carla','desafio · ontem','Primeira vez em meses que fiquei 15 minutos sem olhar o celular.',63,15,'#b9d4c4,#3f7d5c']];
+const msgs=[['M','Mariana','roda trabalho · 2h','Hoje consegui almoçar longe do computador pela primeira vez em meses. Parece pouco, mas pra mim foi enorme.',48,12,'#cdb6e2,#7d4fa3'],['J','Juliana','roda leitura · 5h','Alguém mais começou o livro do mês? Já sublinhei metade.',21,8,'#f2bcd2,#c2287f'],['C','Carla','desafio · ontem','Primeira vez em meses que fiquei 15 minutos sem olhar o celular.',63,15,'#b9d4c4,#3f7d5c']];
 $('#posts').innerHTML=msgs.map((m,i)=>`<div class="card msg"><div class="h"><span class="av" style="background:linear-gradient(140deg,${m[6]})">${m[0]}</span><div><b style="font-size:13.5px">${m[1]}</b><div class="mono" style="font-size:9px">${m[2]}</div></div></div><p>${m[3]}</p><div class="r"><button class="hug" data-n="${m[4]}">🤍 <span>${m[4]}</span> abraços</button><span>💬 ${m[5]}</span></div></div>`).join('');
 $('#posts').addEventListener('click',e=>{const b=e.target.closest('.hug');if(!b)return;b.classList.toggle('on');b.querySelector('span').textContent=+b.dataset.n+(b.classList.contains('on')?1:0)});
 
 // arte: abas (colorir e desenhar)
 $('#aseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick($('#aseg'),b);$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.a);if(b.dataset.a==='desenhar')sizeCv()});
-const cols=['#c2287f','#f2bcd2','#f4cfa8','#a8c3b5','#cdb6e2','#7d1f52','#2b1d22'];
-// colorir mandala
-let m='<svg viewBox="-100 -100 200 200" fill="#fff" stroke="#2b1d22" stroke-width="1" aria-label="Mandala para colorir">';
-[[90,16,28],[66,12,24],[44,10,18]].forEach(([r,n,w],k)=>{for(let i=0;i<n;i++){const a=i*360/n+(k%2?180/n:0),t=-r+(k?4:0);m+=`<path data-f transform="rotate(${a})" d="M0 ${t}C${w/2} ${-r*.76} ${w/2} ${-r*.46} 0 ${-r*.3}C${-w/2} ${-r*.46} ${-w/2} ${-r*.76} 0 ${t}z"/>`}});
-for(let i=0;i<8;i++)m+=`<circle data-f cx="0" cy="-26" r="5" transform="rotate(${i*45+22.5})"/>`;
-m+='<circle data-f r="17"/><circle data-f r="7"/><circle r="95" fill="none"/></svg>';
-$('#mandala').innerHTML=m;
-let cur=cols[1];const hist=[];
-const pal=(box,cb)=>{box.innerHTML=cols.map((c,i)=>`<button style="background:${c}" aria-label="Cor ${i+1}" data-c="${c}"${i===1?' class="on"':''}></button>`).join('');box.addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;cb(c);pick(box,e.target)})};
+const cols=['#c2287f','#e86aa2','#f2bcd2','#fbe3ec','#7d1f52','#c4704f','#e0a370','#f4cfa8','#efe1c6','#8a5a3c','#a8c3b5','#5f8673','#9fc5d8','#3d6f8e','#cdb6e2','#8e7cc3','#2b1d22','#ffffff'];
+// desenhos para colorir
+const SV=b=>`<svg viewBox="-100 -100 200 200" fill="#fff" stroke="#2b1d22" stroke-width="1.1" stroke-linejoin="round" aria-label="Desenho para colorir">${b}</svg>`;
+const F=d=>`<path data-f d="${d}"/>`;
+let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const blob=(cx,cy,r,n=7)=>{const p=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(.75+rnd()*.5);p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}let d='';for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];d+=(i?'':`M${((p[n-1][0]+a[0])/2).toFixed(1)} ${((p[n-1][1]+a[1])/2).toFixed(1)}`)+`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}return d+'Z'};
+const leaf=(bx,by,tx,ty,w)=>{const mx=(bx+tx)/2,my=(by+ty)/2,dx=ty-by,dy=bx-tx,l=Math.hypot(dx,dy),nx=dx/l*w,ny=dy/l*w;return F(`M${bx} ${by}Q${(mx+nx).toFixed(1)} ${(my+ny).toFixed(1)} ${tx} ${ty}Z`)+F(`M${bx} ${by}Q${(mx-nx).toFixed(1)} ${(my-ny).toFixed(1)} ${tx} ${ty}Z`)};
+const DES={
+ Mandala:()=>{let m='';[[90,16,28],[66,12,24],[44,10,18]].forEach(([r,n,w],k)=>{for(let i=0;i<n;i++){const a=i*360/n+(k%2?180/n:0),t=-r+(k?4:0);m+=`<path data-f transform="rotate(${a})" d="M0 ${t}C${w/2} ${-r*.76} ${w/2} ${-r*.46} 0 ${-r*.3}C${-w/2} ${-r*.46} ${-w/2} ${-r*.76} 0 ${t}z"/>`}});for(let i=0;i<8;i++)m+=`<circle data-f cx="0" cy="-26" r="5" transform="rotate(${i*45+22.5})"/>`;return SV(m+'<circle data-f r="17"/><circle data-f r="7"/><circle r="95" fill="none"/>')},
+ Folhas:()=>{let m='<circle data-f r="95"/><path d="M0 92C-4 40 6 -20 0 -88" fill="none" stroke-width="2"/>';for(let i=0;i<6;i++){const y=62-i*28,s=i%2?1:-1,x0=i%2?2:-2;m+=leaf(x0,y,s*(64-i*5),y-24-i*2,14-i*.8)}m+=leaf(0,-86,0,-60,9).replace(/M0 -86/g,'M0 -86');[[48,70],[-52,42],[56,-6],[-46,-40]].forEach(([x,y])=>m+=`<circle data-f cx="${x}" cy="${y}" r="5"/><circle data-f cx="${x+9}" cy="${y+4}" r="4"/>`);return SV(m)},
+ Paisagem:()=>SV('<rect data-f x="-90" y="-90" width="180" height="180" rx="14"/><circle data-f cx="38" cy="-44" r="18"/><path data-f d="M-62 -58q8-10 18-4q10-8 18 2q8 0 6 6h-46q-4-2 4-4z"/><path data-f d="M-90 10L-50 -40L-20 -8L10 -50L50 0L90 -30V20H-90Z"/><path data-f d="M-90 30Q-40 -6 0 22Q40 -2 90 26V50H-90Z"/><path data-f d="M-90 50H90V76Q60 66 30 76Q0 86 -30 76Q-60 66 -90 76Z"/><path data-f d="M-90 76Q-60 66 -30 76Q0 86 30 76Q60 66 90 76V90H-90Z"/><path d="M-30 -60q5-5 10 0q5-5 10 0M0 -70q4-4 8 0q4-4 8 0" fill="none"/>'),
+ Vaso:()=>{let m='<rect data-f x="-90" y="-90" width="180" height="150"/><rect data-f x="-90" y="60" width="180" height="30"/>';m+=leaf(0,-38,-48,-88,13)+leaf(0,-38,46,-86,13)+leaf(0,-40,0,-92,10);m+='<clipPath id="vasoclip"><path d="M-22 -40H22V-28Q50 -14 50 20Q50 56 26 62H-26Q-50 56 -50 20Q-50 -14 -22 -28Z"/></clipPath><g clip-path="url(#vasoclip)">';[-40,-24,-6,12,30,46].forEach((y,i,a)=>m+=`<rect data-f x="-60" y="${y}" width="120" height="${(a[i+1]||64)-y}"/>`);for(let i=-3;i<=3;i++)m+=`<circle data-f cx="${i*12}" cy="3" r="4"/>`;m+='</g><path d="M-22 -40H22V-28Q50 -14 50 20Q50 56 26 62H-26Q-50 56 -50 20Q-50 -14 -22 -28Z" fill="none" stroke-width="1.6"/>';return SV(m)},
+ Abstrato:()=>{seed=7;let m='<rect data-f x="-90" y="-90" width="180" height="180" rx="14"/>';m+=F(blob(-34,-30,46))+F(blob(40,30,52))+F(blob(-40,48,30))+F(blob(46,-50,26));m+='<path data-f d="M-70 90A40 40 0 0 1 10 90H-6A24 24 0 0 0 -54 90Z"/><path data-f d="M20 -90A34 34 0 0 0 88 -90H74A20 20 0 0 1 34 -90Z"/><circle data-f cx="8" cy="-8" r="14"/><circle data-f cx="-60" cy="-70" r="8"/><circle data-f cx="70" cy="74" r="9"/>';return SV(m)}
+};
+let des='Mandala';
+const drawDes=()=>{$('#mandala').innerHTML=DES[des]();hist.length=0};
+$('#cpick').innerHTML=Object.keys(DES).map((k,i)=>`<button class="chip${i?'':' on'}" data-d="${k}">${k}</button>`).join('');
+$('#cpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;des=b.dataset.d;pick($('#cpick'),b);drawDes()});
+let cur=cols[2];const hist=[];drawDes();
+const pal=(box,cb)=>{box.innerHTML=cols.map((c,i)=>`<button style="background:${c}" aria-label="Cor ${i+1}" data-c="${c}"${i===2?' class="on"':''}></button>`).join('');box.addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;cb(c);pick(box,e.target)})};
 pal($('#pal'),c=>cur=c);
 $('#mandala').addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t)return;hist.push([t,t.getAttribute('fill')]);t.setAttribute('fill',cur)});
 $('#cundo').addEventListener('click',()=>{const h=hist.pop();if(h)h[0].setAttribute('fill',h[1]||'#fff')});
@@ -655,11 +670,11 @@ $('#msw').addEventListener('click',()=>{mv=(mv+1)%2;drawM()});
 $('#mgo').addEventListener('click',()=>{if(mid){clearInterval(mid);mid=null;$('#mgo').textContent='▶ Continuar';return}if(!ml)ml=mt*60;$('#mtm').hidden=false;$('#mtm').textContent=fmt(ml);$('#mgo').textContent='Pausar';mid=setInterval(()=>{ml--;$('#mtm').textContent=fmt(ml);if(ml<=0){clearInterval(mid);mid=null;$('#mtm').textContent='Feito!';$('#mgo').textContent='▶ Começar';const d=(new Date().getDay()+6)%7;if(!done.includes(d)){done.push(d);drawWk()}}},1000)});
 
 // planos
-const plans=[{n:'Fundadoras',f:1,tag:'para as primeiras 50',m:29,a:290,i:['Tudo do plano Completo','Preço garantido enquanto a assinatura estiver ativa','Seu nome no mural das fundadoras','Ajuda a decidir o que entra no app'],b:'Quero ser fundadora'},{n:'Essencial',tag:'o básico com carinho',m:39,a:390,i:['Pausa do dia e diário','Leituras, resumos e playlists','Blog e vídeos que me salvam','Comunidade e desafio do mês'],b:'Começar no Essencial'},{n:'Completo',tag:'mais encontros',m:67,a:670,i:['Tudo do Essencial','Ateliê ao vivo todo mês','Clube do livro ao vivo','Materiais para imprimir todo mês','Encontros com profissionais convidadas'],b:'Começar no Completo'}];
-let per='m';const money=v=>'R$ '+v.toLocaleString('pt-BR');
-const drawPlans=()=>{$('#plans').innerHTML=plans.map(p=>`<div class="card plan${p.f?' f':''}"><div class="mono">${p.tag}</div><h3>${p.n}</h3><div class="pr">${money(per==='m'?p.m:p.a)}<small>${per==='m'?' por mês':' por ano'}</small></div><div style="font-size:13px;opacity:.75">${per==='m'?'ou '+money(p.a)+' por ano':'equivale a '+money(Math.round(p.a/12))+' por mês'}</div><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${p.f?'':' m'}" data-n="${p.n}">${p.b}</button></div>`).join('')};drawPlans();
+let per='m';const money=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const STD={m:[29,'por mês','sem fidelidade'],t:[79.9,'a cada 3 meses','sai por R$ 26,63 por mês (8% de desconto)'],a:[279,'por ano','sai por R$ 23,25 por mês (20% de desconto)']};
+const drawPlans=()=>{const s=STD[per];$('#plans').innerHTML=`<div class="card plan f"><div class="mono">50 vagas</div><h3>Primeira turma</h3><div class="pr">R$ 19,90<small> por mês</small></div><div style="font-size:13px;opacity:.8">Depois das 50 primeiras, o valor passa para R$ 29/mês.</div><ul><li>Acesso a tudo do app</li><li>Seu nome no mural da primeira turma</li><li>Você ajuda a decidir o que entra no app</li></ul><button class="btn" data-n="Primeira turma">Quero entrar na primeira turma</button></div><div class="card plan"><div class="mono">${per==='m'?'mensal':per==='t'?'trimestral':'anual'}</div><h3>seu fluxo criativo</h3><div class="pr">${money(s[0])}<small> ${s[1]}</small></div><div style="font-size:13px;opacity:.75">${s[2]}</div><ul><li>Diário, hábitos, lista e ciclo</li><li>Arte, livros, músicas e exercícios</li><li>Blog Entre Nós e comunidade</li><li>Novidades todo mês</li></ul><button class="btn m" data-n="seu fluxo criativo">Assinar</button></div>`};drawPlans();
 $('#ptog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;pick($('#ptog'),b);drawPlans()});
-$('#plans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#pmsg').textContent='Você escolheu o plano '+b.dataset.n+' ('+(per==='m'?'mensal':'anual')+'). Aqui abriria o pagamento seguro.'});
+$('#plans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#pmsg').textContent='Você escolheu o plano '+b.dataset.n+' ('+(per==='m'?'mensal':per==='t'?'trimestral':'anual')+'). Aqui abriria o pagamento seguro.'});
 
 // meu fluxo
 const DAY=864e5,iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
@@ -770,7 +785,7 @@ show();
 <div class="mono">sua conta</div><h2 style="font-size:28px;margin-top:6px">Oi, <em id="mn-n"></em></h2>
 <div style="display:grid;gap:8px;margin-top:18px"><a class="btn m" href="#painel" id="mn-p" hidden>Painel do Entre nós</a><a class="btn s" href="#planos">Planos</a><button class="btn s" id="mn-out">Sair</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="conta.js?v=3"></script>
+<script src="conta.js?v=4"></script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>

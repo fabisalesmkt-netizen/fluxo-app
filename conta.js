@@ -51,7 +51,8 @@ const nome = () => (user?.user_metadata?.nome || user?.email?.split('@')[0] || '
 async function refreshUser(s) {
   user = s?.user || null; admin = false;
   lock(!user);
-  if (!user) { setMode($('#gate').dataset.m || 'entrar'); return; }
+  if (!user) { window.diarioRender && window.diarioRender([]); setMode($('#gate').dataset.m || 'entrar'); return; }
+  loadDiario();
   const r = await sb.rpc('is_admin'); admin = r.data === true;
   const hi = $('#hi-n'); if (hi) hi.textContent = nome().split(' ')[0] || 'você';
   const av = $('.top .av');
@@ -116,6 +117,21 @@ sb.auth.onAuthStateChange(async ev => {
     if (p) { const r = await sb.auth.updateUser({ password: p }); alert(r.error ? traduz(r.error.message) : 'Senha trocada!'); }
   }
 });
+
+// ---------- diário privado (cada uma só vê o seu) ----------
+async function loadDiario() {
+  // páginas antigas salvas só neste aparelho sobem uma vez para a conta
+  try {
+    const old = JSON.parse(localStorage.getItem('fluxo-diario') || '[]');
+    if (old.length) { await sb.from('diario').insert(old.map(x => ({ texto: x.t, antes: x.a || null, depois: x.p || null }))); localStorage.removeItem('fluxo-diario'); }
+  } catch (e) {}
+  const r = await sb.from('diario').select('id,texto,antes,depois,ciclo,criado_em').order('criado_em', { ascending: false }).limit(200);
+  window.diarioRender && window.diarioRender(r.data || []);
+}
+window.sbDiario = {
+  save: async row => { const r = await sb.from('diario').insert(row); if (!r.error) await loadDiario(); return r; },
+  del: async id => { const r = await sb.from('diario').delete().eq('id', id); await loadDiario(); return r; }
+};
 
 // ---------- posts ----------
 async function loadPosts() {
