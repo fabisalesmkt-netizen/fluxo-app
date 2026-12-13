@@ -263,6 +263,20 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 .ed-bar button{border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:600 13px "Nunito Sans",system-ui,sans-serif;background:#fff}
 .ed-c{min-height:320px;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:6px;outline:none;background:#fffdfb}
 .ed-c:empty::before{content:attr(data-ph);color:var(--mut)}
+.fld{display:block;margin-top:12px}.fld>span{display:block;font:500 10px "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.inp{width:100%;border:1px solid var(--line);border-radius:14px;padding:11px 14px;background:#fff;font:400 15px "Nunito Sans",system-ui,sans-serif;color:var(--ink)}
+textarea.inp{min-height:84px;resize:vertical}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}.chk input{width:20px;height:20px;accent-color:var(--mag)}
+.emb{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}.emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.spf{width:100%;height:152px;border:0;border-radius:14px;display:block}
+.bk{width:96px;height:138px;border-radius:6px 14px 14px 6px;flex:none;object-fit:cover;box-shadow:0 8px 18px -10px rgba(43,29,34,.5);background:linear-gradient(160deg,#a8c3b5,#5f8673)}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.res{margin-top:10px;line-height:1.6}.res ul,.res ol{padding-left:20px}
+.svgp{max-width:320px;margin:12px auto 0}.svgp svg{width:100%;height:auto;display:block}
+#mandala svg{width:100%;height:auto;display:block}
+.th svg{width:100%;height:100%;display:block}
+.gb{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);width:100%;text-align:left}.gb img,.gb i{width:44px;height:64px;border-radius:4px;object-fit:cover;background:var(--sand)}
 .lock{width:16px;height:16px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round}
 .todo .lock{position:absolute;top:14px;right:14px}
 .lock.in{width:13px;height:13px}
@@ -331,7 +345,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <div id="homeblog"></div>
 </div><div>
 <div class="sec"><h2>Nossa <em>biblioteca</em></h2></div>
-<a class="card" href="#ler" style="display:flex;gap:16px;align-items:center"><span style="width:58px;height:84px;border-radius:6px 12px 12px 6px;background:linear-gradient(160deg,#a8c3b5,#5f8673);box-shadow:inset 4px 0 0 rgba(0,0,0,.12);flex:none"></span><span style="flex:1"><b style="font-weight:600">Autocompaixão</b><small style="display:block;font-size:12.5px;color:var(--mut)">Kristin Neff</small><span class="bar" style="display:block"><i style="width:28%"></i></span><span class="mono" style="display:block;margin-top:6px;font-size:9.5px">28% · tem resumo da fabi</span></span></a>
+<a class="card" href="#ler" id="hb-livro" style="display:flex;gap:16px;align-items:center"><span style="width:58px;height:84px;border-radius:6px 12px 12px 6px;background:linear-gradient(160deg,#a8c3b5,#5f8673);flex:none"></span><span style="flex:1"><span class="mono" style="font-size:9.5px">livro do mês</span><b style="display:block;font-weight:600;margin-top:4px">Está chegando</b></span></a>
 <a class="card founder" href="#planos" style="margin-top:14px"><span><span class="mono" style="color:var(--wine)">primeira turma</span><b style="display:block;font:400 22px Fraunces,serif;margin-top:4px">Entre para a <em>primeira turma</em></b><small style="color:#6d5a61">R$ 19,90 por mês para as 50 primeiras. Depois, o valor passa para R$ 29/mês.</small></span><span class="btn">Ver</span></a>
 </div></div>
 </section>
@@ -341,7 +355,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <div class="mono" style="display:flex;align-items:center;gap:6px"><svg class="lock in" viewBox="0 0 24 24" aria-label="Privado"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>meu diário · só você lê</div>
 <h1 class="h1">O que te fez <em>bem</em> hoje?</h1>
 <div class="card" style="margin-top:20px">
-<label for="dtx" class="mono">pode escrever torto, ninguém vai ler</label>
+<div id="dprompt" hidden style="background:var(--blush);border-radius:16px;padding:12px 14px;margin-bottom:12px"><div class="mono" id="dprompt-k" style="color:var(--wine)"></div><p id="dprompt-q" style="margin:6px 0 0;font:400 18px/1.3 Fraunces,serif"></p><button class="mono" id="dprompt-x" style="margin-top:8px;font-size:9px">tirar pergunta</button></div><label for="dtx" class="mono">pode escrever torto, ninguém vai ler</label>
 <textarea id="dtx" style="margin-top:10px" placeholder="Hoje eu almocei sentada, sem o celular do lado..."></textarea>
 <div class="mono" style="margin-top:16px">como você chegou aqui?</div><div class="row mood" data-m="a" style="margin-top:8px"></div>
 <div class="mono" style="margin-top:14px">e como sai?</div><div class="row mood" data-m="d" style="margin-top:8px"></div>
@@ -355,16 +369,13 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 
 <!-- LER -->
 <section class="view" id="v-ler">
-<div class="mono">clube do livro de dezembro</div>
+<div class="mono">nossa biblioteca</div>
 <h1 class="h1">Livros</h1>
-<div class="card" style="margin-top:20px;display:flex;gap:18px;align-items:center">
-<span style="width:96px;height:138px;border-radius:6px 14px 14px 6px;background:linear-gradient(160deg,#a8c3b5,#5f8673);box-shadow:inset 5px 0 0 rgba(0,0,0,.12);flex:none"></span>
-<div style="flex:1"><h3 style="font-size:24px">Autocompaixão</h3><small style="color:var(--mut)">Kristin Neff</small><div class="bar"><i style="width:28%"></i></div><div class="mono" style="margin-top:6px;font-size:9.5px">página 64 · conversa em 28/12</div>
-<div class="row" style="margin-top:14px"><button class="btn" id="rgo">Ler por 10 min</button><span class="mono" id="rtm"></span></div></div>
-</div>
-<div class="sec"><h2>Resumos da <em>Fabi</em></h2></div>
-<div class="card" id="rlist"></div>
-<p class="note">Eu leio, sublinho e conto aqui o que ficou. Conteúdo de exemplo.</p>
+<div id="lv-mes" style="margin-top:20px"></div>
+<div id="lv-det" class="card" hidden></div>
+<div class="sec"><h2>Nossa <em>biblioteca</em></h2></div>
+<div class="scroll" id="lv-cats" style="margin:0 0 10px;padding-bottom:4px" role="group" aria-label="Categorias"></div>
+<div class="card" id="lv-list"><p class="note" style="margin:0">Carregando...</p></div>
 </section>
 
 <!-- BLOG -->
@@ -401,7 +412,7 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <div class="seg" id="aseg" role="tablist"><button class="on" data-a="colorir">Colorir</button><button data-a="desenhar">Desenhar</button></div>
 
 <div data-pane="colorir" style="margin-top:16px">
-<div class="dk2"><div class="card" style="padding:14px"><div class="scroll" id="cpick" style="margin:0 0 10px;padding:0 0 4px" role="group" aria-label="Escolha o desenho"></div><div id="mandala"></div>
+<div class="dk2"><div class="card" style="padding:14px"><div class="scroll" id="ccat" style="margin:0 0 8px;padding:0 0 4px" role="group" aria-label="Categoria"></div><div class="scroll" id="cpick" style="margin:0 0 10px;padding:0 0 4px" role="group" aria-label="Escolha o desenho"></div><div id="mandala"></div>
 <div class="pal" id="pal" style="margin-top:12px"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="mono" id="cundo">desfazer</button><button class="mono" id="cclr">limpar</button></div></div>
 <div><div class="sec" style="margin-top:6px"><h2>Para <em>imprimir</em></h2></div><div class="card" id="prints"></div></div></div>
 </div>
@@ -419,14 +430,11 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <div class="mono">para desacelerar</div>
 <h1 class="h1">Ouvir</h1>
 <div style="margin-top:24px">
-<div class="dk2"><div style="text-align:center">
-<div class="disc" id="disc"><i></i></div>
-<div class="mono" style="margin-top:20px">tocando · playlist</div>
-<h2 style="font-size:28px;margin-top:6px" id="pname">Domingo de <em>pijama</em></h2>
-<div class="ctrl"><button aria-label="Anterior" id="pprev"><svg class="ico" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM5 5v14"/></svg></button><button class="playb" id="pplay" aria-label="Tocar"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" id="picon"><path d="M8 5l11 7-11 7z"/></svg></button><button aria-label="Próxima" id="pnext"><svg class="ico" style="width:26px;height:26px" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button></div>
-<p class="note">As playlists vão abrir no Spotify.</p>
-<div style="text-align:left"><div class="sec"><h2>Playlists</h2></div>
-<div class="card" id="plist"></div></div>
+<div class="dk2"><div>
+<div class="scroll" id="pl-cats" style="margin:0 0 12px;padding-bottom:4px" role="group" aria-label="Momentos"></div>
+<div class="card" id="pl-player"><p class="note" style="margin:0">Carregando...</p></div>
+<div class="sec"><h2>Playlists</h2></div>
+<div class="card" id="plist"></div>
 </div><div>
 <div class="card" style="text-align:center"><div class="mono">um minuto pra respirar</div><div class="ball" id="ball">pronta?</div><button class="btn m" id="bgo">Respirar comigo</button></div>
 <div class="sec"><h2>Vídeos que me <em>salvam</em></h2></div>
@@ -450,8 +458,10 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 </div>
 <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><b style="font-weight:600;font-size:14px">Sua semana</b><span class="mono" id="mcount"></span></div><div class="wk" id="week"></div><div class="note" style="margin:10px 0 0">Sem meta e sem sequência. É só pra você ver o que já fez.</div></div>
 </div><div>
-<div class="sec"><h2>Com quem <em style="color:var(--sage)">entende</em></h2></div>
-<div class="card"><div class="item"><span class="th" style="background:#e6f0ea"></span><span><b>Yoga suave ao vivo</b><small>instrutora convidada · 1ª segunda do mês</small></span><span>›</span></div><div class="item"><span class="th" style="background:var(--blush)"></span><span><b>Alongamento para quem trabalha sentada</b><small>vídeo · educadora física convidada</small></span><span>›</span></div><div class="item"><span class="th" style="background:#fde3d6"></span><span><b>Caminhada ao sol</b><small>15 min · sem fone</small></span><span>›</span></div></div>
+<div id="px-player"></div>
+<div class="sec"><h2>Práticas em <em style="color:var(--sage)">vídeo</em></h2><span class="mono" id="px-n"></span></div>
+<div class="scroll" id="px-tipos" style="margin:0 0 10px;padding-bottom:4px" role="group" aria-label="Tipo de prática"></div>
+<div class="card" id="px-list"><p class="note" style="margin:0">Carregando...</p></div>
 <p class="note">Respeite os limites do seu corpo. Se sentir dor ou tiver alguma condição de saúde, converse com um profissional antes.</p>
 </div></div>
 </section>
@@ -534,8 +544,10 @@ dialog input{width:100%;margin-top:6px;border:1px solid var(--line);border-radiu
 <!-- PAINEL DO BLOG -->
 <section class="view" id="v-painel">
 <div class="mono">só a fabi vê esta tela</div>
-<h1 class="h1">Painel do <em>Entre nós</em></h1>
-<div id="pn-body" style="margin-top:20px"><p class="note">Carregando...</p></div>
+<h1 class="h1">Painel da <em>Fabi</em></h1>
+<div class="scroll" id="pn-tabs" style="margin-top:18px;padding-bottom:4px" role="tablist" hidden><button class="chip on" data-t="blog">Blog</button><button class="chip" data-t="livros">Livros</button><button class="chip" data-t="praticas">Exercícios</button><button class="chip" data-t="playlists">Playlists</button><button class="chip" data-t="desenhos">Desenhos</button><button class="chip" data-t="recados">Recados</button></div>
+<div id="pn-body" style="margin-top:16px"><p class="note">Carregando...</p></div>
+<div id="pn-x" style="margin-top:16px" hidden></div>
 </section>
 
 <!-- PLANOS -->
@@ -589,7 +601,7 @@ $('#tgo').addEventListener('click',()=>{if(tid){clearInterval(tid);tid=null;$('#
 dose();
 // recado do dia
 const recados=['Respire fundo agora. Solte os ombros, destrave a mandíbula e lembre que você também merece descansar.','Antes de resolver o próximo problema, solte a tensão dos ombros e faça uma respiração profunda.','Você não precisa estar disponível o tempo todo. Você merece um momento só seu hoje.','Destrave a mandíbula, afaste os ombros das orelhas e respire fundo. O mundo pode esperar dois minutos.','Descansar não é prêmio por ter dado conta de tudo. É uma necessidade sua.'];
-{const d=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);$('#recado').textContent='“'+recados[d%recados.length]+'”'}
+window.fluxoRecado=l=>{const d=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);$('#recado').textContent='“'+l[d%l.length]+'”'};window.fluxoRecado(recados);
 
 // diário
 const moods=['Exausta','Ansiosa','Ok','Tranquila','Leve'];
@@ -599,11 +611,8 @@ let diarioRows=[];
 const list=()=>{$('#dlist').innerHTML=diarioRows.length?diarioRows.map(x=>`<div class="entry"><div class="row" style="justify-content:space-between"><span class="mono" style="font-size:9.5px">${esc(new Date(x.criado_em).toLocaleDateString('pt-BR',{day:'numeric',month:'long'}))}${x.antes?' · '+esc(x.antes)+' → '+esc(x.depois||''):''}${x.ciclo?' · '+esc(x.ciclo):''}</span><button class="mono" data-del="${x.id}" style="font-size:9px">apagar</button></div><div style="margin-top:4px;white-space:pre-wrap">${esc(x.texto)}</div></div>`).join(''):'<p class="note" style="margin:0">Suas páginas aparecem aqui. Só você consegue ler.</p>'};list();
 window.diarioRender=rows=>{diarioRows=rows||[];list()};
 $('#dlist').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!window.sbDiario)return;if(!confirm('Apagar essa página do diário?'))return;await window.sbDiario.del(b.dataset.del)});
-$('#dsv').addEventListener('click',async()=>{const t=$('#dtx').value.trim();if(!t)return;if(!window.sbDiario){$('#dsv').textContent='Sem internet agora';setTimeout(()=>$('#dsv').textContent='Guardar',2000);return}const g=k=>{const b=$(`.mood[data-m="${k}"] .on`);return b?b.textContent:null};const c=$('#cyc .on');$('#dsv').disabled=true;const r=await window.sbDiario.save({texto:t,antes:g('a'),depois:g('d'),ciclo:c?c.textContent:null});$('#dsv').disabled=false;if(r.error){$('#dsv').textContent='Não salvou, tenta de novo';setTimeout(()=>$('#dsv').textContent='Guardar',2500);return}$('#dtx').value='';$$('.mood .on,#cyc .on').forEach(b=>b.classList.remove('on'));$('#dsv').textContent='Guardado';setTimeout(()=>$('#dsv').textContent='Guardar',1500)});
+$('#dsv').addEventListener('click',async()=>{const t=$('#dtx').value.trim();if(!t)return;if(!window.sbDiario){$('#dsv').textContent='Sem internet agora';setTimeout(()=>$('#dsv').textContent='Guardar',2000);return}const g=k=>{const b=$(`.mood[data-m="${k}"] .on`);return b?b.textContent:null};const c=$('#cyc .on');$('#dsv').disabled=true;const q=$('#dprompt').hidden?'':$('#dprompt').dataset.q||'';const r=await window.sbDiario.save({texto:q?q+'\n\n'+t:t,antes:g('a'),depois:g('d'),ciclo:c?c.textContent:null});$('#dsv').disabled=false;if(r.error){$('#dsv').textContent='Não salvou, tenta de novo';setTimeout(()=>$('#dsv').textContent='Guardar',2500);return}$('#dtx').value='';$('#dprompt').hidden=true;$$('.mood .on,#cyc .on').forEach(b=>b.classList.remove('on'));$('#dsv').textContent='Guardado';setTimeout(()=>$('#dsv').textContent='Guardar',1500)});
 
-// ler
-$('#rlist').innerHTML=[['Burnout','Emily e Amelia Nagoski','8 min','linear-gradient(160deg,#f2bcd2,#c2287f)'],['Sociedade do cansaço','Byung-Chul Han','6 min','linear-gradient(160deg,#5b4a50,#2b1d22)'],['Autocompaixão','Kristin Neff','7 min','linear-gradient(160deg,#a8c3b5,#5f8673)']].map(b=>`<div class="item"><span class="th" style="background:${b[3]};height:70px;width:50px;border-radius:5px 10px 10px 5px"></span><span><b>${b[0]}</b><small>${b[1]}</small></span><span class="mono">${b[2]}</span></div>`).join('');
-let rl=600,rid=null;$('#rgo').addEventListener('click',()=>{if(rid){clearInterval(rid);rid=null;$('#rgo').textContent='Continuar';return}$('#rgo').textContent='Pausar';rid=setInterval(()=>{rl--;$('#rtm').textContent=fmt(rl);if(rl<=0){clearInterval(rid);rid=null;rl=600;$('#rtm').textContent='boa leitura!';$('#rgo').textContent='Ler por 10 min'}},1000)});
 
 // comunidade
 const msgs=[['M','Mariana','roda trabalho · 2h','Hoje consegui almoçar longe do computador pela primeira vez em meses. Parece pouco, mas pra mim foi enorme.',48,12,'#cdb6e2,#7d4fa3'],['J','Juliana','roda leitura · 5h','Alguém mais começou o livro do mês? Já sublinhei metade.',21,8,'#f2bcd2,#c2287f'],['C','Carla','desafio · ontem','Primeira vez em meses que fiquei 15 minutos sem olhar o celular.',63,15,'#b9d4c4,#3f7d5c']];
@@ -626,11 +635,16 @@ const DES={
  Vaso:()=>{let m='<rect data-f x="-90" y="-90" width="180" height="150"/><rect data-f x="-90" y="60" width="180" height="30"/>';m+=leaf(0,-38,-48,-88,13)+leaf(0,-38,46,-86,13)+leaf(0,-40,0,-92,10);m+='<clipPath id="vasoclip"><path d="M-22 -40H22V-28Q50 -14 50 20Q50 56 26 62H-26Q-50 56 -50 20Q-50 -14 -22 -28Z"/></clipPath><g clip-path="url(#vasoclip)">';[-40,-24,-6,12,30,46].forEach((y,i,a)=>m+=`<rect data-f x="-60" y="${y}" width="120" height="${(a[i+1]||64)-y}"/>`);for(let i=-3;i<=3;i++)m+=`<circle data-f cx="${i*12}" cy="3" r="4"/>`;m+='</g><path d="M-22 -40H22V-28Q50 -14 50 20Q50 56 26 62H-26Q-50 56 -50 20Q-50 -14 -22 -28Z" fill="none" stroke-width="1.6"/>';return SV(m)},
  Abstrato:()=>{seed=7;let m='<rect data-f x="-90" y="-90" width="180" height="180" rx="14"/>';m+=F(blob(-34,-30,46))+F(blob(40,30,52))+F(blob(-40,48,30))+F(blob(46,-50,26));m+='<path data-f d="M-70 90A40 40 0 0 1 10 90H-6A24 24 0 0 0 -54 90Z"/><path data-f d="M20 -90A34 34 0 0 0 88 -90H74A20 20 0 0 1 34 -90Z"/><circle data-f cx="8" cy="-8" r="14"/><circle data-f cx="-60" cy="-70" r="8"/><circle data-f cx="70" cy="74" r="9"/>';return SV(m)}
 };
-let des='Mandala';
-const drawDes=()=>{$('#mandala').innerHTML=DES[des]();hist.length=0};
-$('#cpick').innerHTML=Object.keys(DES).map((k,i)=>`<button class="chip${i?'':' on'}" data-d="${k}">${k}</button>`).join('');
-$('#cpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;des=b.dataset.d;pick($('#cpick'),b);drawDes()});
-let cur=cols[2];const hist=[];drawDes();
+const CATS=['Mandalas','Botânica','Paisagens minimalistas','Cerâmicas e objetos'];
+const BUILT=[{t:'Mandala',c:'Mandalas',f:DES.Mandala},{t:'Folhas',c:'Botânica',f:DES.Folhas},{t:'Formas orgânicas',c:'Botânica',f:DES.Abstrato},{t:'Paisagem',c:'Paisagens minimalistas',f:DES.Paisagem},{t:'Vaso',c:'Cerâmicas e objetos',f:DES.Vaso}];
+let extra=[],ccat=CATS[0],des=0;
+const inCat=()=>[...extra.filter(x=>x.c===ccat),...BUILT.filter(x=>x.c===ccat)];
+const drawDes=()=>{const it=inCat()[des];$('#mandala').innerHTML=it?(it.f?it.f():it.svg):'';hist.length=0};
+const drawPick=()=>{$('#ccat').innerHTML=CATS.map(c=>`<button class="chip${c===ccat?' on':''}" data-c="${c}">${c}</button>`).join('');const l=inCat();if(des>=l.length)des=0;$('#cpick').innerHTML=l.map((x,i)=>`<button class="chip" data-i="${i}" style="${i===des?'background:var(--blush);border-color:var(--pink);color:var(--wine)':''}">${esc(x.t)}</button>`).join('');drawDes()};
+$('#ccat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ccat=b.dataset.c;des=0;drawPick()});
+$('#cpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;des=+b.dataset.i;drawPick()});
+window.fluxoArte={set:l=>{extra=l;drawPick()}};
+let cur=cols[2];const hist=[];drawPick();
 const pal=(box,cb)=>{box.innerHTML=cols.map((c,i)=>`<button style="background:${c}" aria-label="Cor ${i+1}" data-c="${c}"${i===2?' class="on"':''}></button>`).join('');box.addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;cb(c);pick(box,e.target)})};
 pal($('#pal'),c=>cur=c);
 $('#mandala').addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t)return;hist.push([t,t.getAttribute('fill')]);t.setAttribute('fill',cur)});
@@ -648,14 +662,6 @@ pal($('#pal2'),c=>pc=c);pc=cols[1];
 $('#psz').addEventListener('click',()=>{pw=pw===6?18:6;$('#psz').textContent=pw===6?'pincel fino':'pincel grosso'});
 $('#pclr').addEventListener('click',()=>cx.clearRect(0,0,cv.width,cv.height));
 // ouvir
-const pls=['Domingo de <em>pijama</em>','Para <em>criar</em>','Para <em>ler</em>','Para <em>dormir</em>'];let pi=0,playing=false;
-const drawP=()=>{$('#pname').innerHTML=pls[pi];$$('#plist .item').forEach((e,i)=>e.style.opacity=i===pi?1:.75)};
-$('#plist').innerHTML=[['Domingo de pijama','38 min · violão e voz','linear-gradient(140deg,#f2bcd2,#c2287f)'],['Para criar','42 min · instrumental','linear-gradient(140deg,#f4cfa8,#c2287f)'],['Para ler','58 min · piano','linear-gradient(140deg,#a8c3b5,#3f7d5c)'],['Para dormir','35 min · chuva e piano','linear-gradient(140deg,#5b4a50,#2b1d22)']].map((p,i)=>`<button class="item" data-i="${i}"><span class="th" style="background:${p[2]}"></span><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="mono">ouvir</span></button>`).join('');
-$('#plist').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;pi=+b.dataset.i;drawP();window.scrollTo({top:0,behavior:'smooth'})});
-drawP();
-$('#pplay').addEventListener('click',()=>{playing=!playing;$('#disc').classList.toggle('spin',playing);$('#picon').innerHTML=playing?'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>':'<path d="M8 5l11 7-11 7z"/>'});
-$('#pnext').addEventListener('click',()=>{pi=(pi+1)%pls.length;drawP()});
-$('#pprev').addEventListener('click',()=>{pi=(pi+pls.length-1)%pls.length;drawP()});
 let bt=null,bi=null;$('#bgo').addEventListener('click',()=>{const b=$('#ball');if(bt){clearTimeout(bt);clearInterval(bi);bt=null;b.classList.remove('go');b.textContent='pronta?';$('#bgo').textContent='Respirar comigo';return}b.classList.add('go');$('#bgo').textContent='Parar';let s=0;const say=()=>{b.textContent=(s%8)<4?'inspira':'solta';s++};say();bi=setInterval(say,1000);bt=setTimeout(()=>{clearInterval(bi);b.classList.remove('go');b.textContent='feito';bt=null;$('#bgo').textContent='Respirar de novo'},60000)});
 $('#vids').innerHTML=[['O canal que me tirou do modo robô','#2b1d22'],['Pra quando a semana pesar','#c2287f'],['Um domingo inteiro de pijama','#f2bcd2']].map(v=>`<div class="item"><span class="th" style="background:${v[1]};display:grid;place-items:center"><svg width="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M10 8l6 4-6 4z" fill="#c2287f"/></svg></span><span><b>${v[0]}</b><small>a Fabi indica</small></span><span>›</span></div>`).join('');
 
@@ -672,7 +678,7 @@ $('#mgo').addEventListener('click',()=>{if(mid){clearInterval(mid);mid=null;$('#
 // planos
 let per='m';const money=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const STD={m:[29,'por mês','sem fidelidade'],t:[79.9,'a cada 3 meses','sai por R$ 26,63 por mês (8% de desconto)'],a:[279,'por ano','sai por R$ 23,25 por mês (20% de desconto)']};
-const drawPlans=()=>{const s=STD[per];$('#plans').innerHTML=`<div class="card plan f"><div class="mono">50 vagas</div><h3>Primeira turma</h3><div class="pr">R$ 19,90<small> por mês</small></div><div style="font-size:13px;opacity:.8">Depois das 50 primeiras, o valor passa para R$ 29/mês.</div><ul><li>Acesso a tudo do app</li><li>Seu nome no mural da primeira turma</li><li>Você ajuda a decidir o que entra no app</li></ul><button class="btn" data-n="Primeira turma">Quero entrar na primeira turma</button></div><div class="card plan"><div class="mono">${per==='m'?'mensal':per==='t'?'trimestral':'anual'}</div><h3>seu fluxo criativo</h3><div class="pr">${money(s[0])}<small> ${s[1]}</small></div><div style="font-size:13px;opacity:.75">${s[2]}</div><ul><li>Diário, hábitos, lista e ciclo</li><li>Arte, livros, músicas e exercícios</li><li>Blog Entre Nós e comunidade</li><li>Novidades todo mês</li></ul><button class="btn m" data-n="seu fluxo criativo">Assinar</button></div>`};drawPlans();
+const drawPlans=()=>{const s=STD[per],an=per==='a';$('#plans').innerHTML=`<div class="card plan f"><div class="mono">50 vagas · ${an?'anual':'mensal'}</div><h3>Primeira turma</h3><div class="pr">${an?'R$ 199<small> por ano</small>':'R$ 19,90<small> por mês</small>'}</div><div style="font-size:13px;opacity:.8">${an?'Sai por R$ 16,58 por mês (17% de desconto). Depois das 50 primeiras, o valor passa a ser o do plano normal.':'Ou R$ 199 por ano. Depois das 50 primeiras, o valor passa para R$ 29/mês.'}</div><ul><li>Acesso a tudo do app</li><li>Seu nome no mural da primeira turma</li><li>Você ajuda a decidir o que entra no app</li></ul><button class="btn" data-n="Primeira turma">Quero entrar na primeira turma</button></div><div class="card plan"><div class="mono">${per==='m'?'mensal':per==='t'?'trimestral':'anual'}</div><h3>seu fluxo criativo</h3><div class="pr">${money(s[0])}<small> ${s[1]}</small></div><div style="font-size:13px;opacity:.75">${s[2]}</div><ul><li>Diário, hábitos, lista e ciclo</li><li>Arte, livros, músicas e exercícios</li><li>Blog Entre Nós e comunidade</li><li>Novidades todo mês</li></ul><button class="btn m" data-n="seu fluxo criativo">Assinar</button></div>`};drawPlans();
 $('#ptog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=b.dataset.p;pick($('#ptog'),b);drawPlans()});
 $('#plans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#pmsg').textContent='Você escolheu o plano '+b.dataset.n+' ('+(per==='m'?'mensal':per==='t'?'trimestral':'anual')+'). Aqui abriria o pagamento seguro.'});
 
@@ -785,7 +791,7 @@ show();
 <div class="mono">sua conta</div><h2 style="font-size:28px;margin-top:6px">Oi, <em id="mn-n"></em></h2>
 <div style="display:grid;gap:8px;margin-top:18px"><a class="btn m" href="#painel" id="mn-p" hidden>Painel do Entre nós</a><a class="btn s" href="#planos">Planos</a><button class="btn s" id="mn-out">Sair</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="conta.js?v=4"></script>
+<script src="conta.js?v=5"></script><script src="conteudo.js?v=1"></script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
