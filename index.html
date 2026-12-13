@@ -276,6 +276,7 @@ textarea.inp{min-height:84px;resize:vertical}
 .svgp{max-width:320px;margin:12px auto 0}.svgp svg{width:100%;height:auto;display:block}
 #mandala svg{width:100%;height:auto;display:block}
 .th svg{width:100%;height:100%;display:block}
+.row.sp{justify-content:space-between}
 .gb{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);width:100%;text-align:left}.gb img,.gb i{width:44px;height:64px;border-radius:4px;object-fit:cover;background:var(--sand)}
 .lock{width:16px;height:16px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round}
 .todo .lock{position:absolute;top:14px;right:14px}
@@ -368,15 +369,7 @@ textarea.inp{min-height:84px;resize:vertical}
 </section>
 
 <!-- LER -->
-<section class="view" id="v-ler">
-<div class="mono">nossa biblioteca</div>
-<h1 class="h1">Livros</h1>
-<div id="lv-mes" style="margin-top:20px"></div>
-<div id="lv-det" class="card" hidden></div>
-<div class="sec"><h2>Nossa <em>biblioteca</em></h2></div>
-<div class="scroll" id="lv-cats" style="margin:0 0 10px;padding-bottom:4px" role="group" aria-label="Categorias"></div>
-<div class="card" id="lv-list"><p class="note" style="margin:0">Carregando...</p></div>
-</section>
+<section class="view" id="v-ler"><div class="mono">nossa biblioteca</div><h1 class="h1">Livros</h1><p class="note">Carregando...</p></section>
 
 <!-- BLOG -->
 <section class="view" id="v-blog">
@@ -791,7 +784,7 @@ show();
 <div class="mono">sua conta</div><h2 style="font-size:28px;margin-top:6px">Oi, <em id="mn-n"></em></h2>
 <div style="display:grid;gap:8px;margin-top:18px"><a class="btn m" href="#painel" id="mn-p" hidden>Painel do Entre nós</a><a class="btn s" href="#planos">Planos</a><button class="btn s" id="mn-out">Sair</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="conta.js?v=5"></script><script src="conteudo.js?v=3"></script>
+<script src="conta.js?v=5"></script><script src="conteudo.js?v=4"></script>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
