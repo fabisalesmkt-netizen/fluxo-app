@@ -8,7 +8,7 @@ const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 
 const httpsOk = u => /^https:\/\/[^\s"'<>]+$/i.test(u || '');
 
 // Chave grátis do Google Books (opcional). Sem ela, a busca usa a cota pública e cai para a Open Library quando lotar.
-const GB_KEY = '';
+const GB_KEY = 'AIzaSyDkM9BDlILfZUAkIgv7Lsp7p3q5guI7VUg';
 const D = { livros: [], praticas: [], playlists: [], desenhos: [], recados: [] };
 const TIPOS = ['Alongamento', 'Mobilidade', 'Caminhada guiada', 'Respiração'];
 const CATS_DES = ['Botânica', 'Mandalas', 'Paisagens minimalistas', 'Cerâmicas e objetos'];
