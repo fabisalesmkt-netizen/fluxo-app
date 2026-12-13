@@ -137,7 +137,6 @@ function renderLivros() {
 function botoesLeitura(b, escuro) {
   const n = ideias(b).length;
   const bs = [n ? `<button class="btn m" data-cartoes="${b.id}" style="flex:1;font-size:13px">Resumo em cartões</button>` : '',
-    b.amostra && (b.isbn || b.google_id) ? `<button class="btn ${escuro ? '' : 's'}" data-amostra="${b.id}" style="flex:1;font-size:13px;${escuro ? 'background:#fff;color:var(--ink)' : ''}">Primeiras páginas</button>` : '',
     b.link_leitura ? `<a class="btn ${escuro ? '' : 's'}" href="${esc(b.link_leitura)}" target="_blank" rel="noopener" style="flex:1;font-size:13px;${escuro ? 'background:#fff;color:var(--ink)' : ''}">Ler o livro inteiro</a>` : ''].filter(Boolean);
   if (!bs.length) return '';
   return `<div class="row" style="gap:8px;margin-top:14px">${bs.join('')}</div>${escuro ? '<div style="text-align:center;font-size:11px;color:#cbbcc1;margin-top:8px">sem precisar comprar o livro</div>' : ''}`;
@@ -210,45 +209,11 @@ function drawCartao() {
 }
 addEventListener('keydown', e => { if (!cv) return; if (e.key === 'Escape') fecharOv(); if (e.key === 'ArrowRight') $('#cv-next')?.click(); if (e.key === 'ArrowLeft') $('#cv-prev')?.click(); });
 
-// amostra oficial do Google Livros
-let gbLoad = null;
-const gbApi = () => gbLoad || (gbLoad = new Promise((ok, no) => {
-  const s = document.createElement('script'); s.src = 'https://www.google.com/books/jsapi.js';
-  s.onload = () => { try { google.books.load({ language: 'pt-BR' }); } catch (e) { return no(e); } let n = 0; const t = setInterval(() => { if (window.google?.books?.DefaultViewer) { clearInterval(t); ok(); } else if (++n > 60) { clearInterval(t); gbLoad = null; no(new Error('timeout')); } }, 200); };
-  s.onerror = () => { gbLoad = null; no(new Error('load')); }; document.head.appendChild(s);
-}));
-async function abrirAmostra(id) {
-  const b = D.livros.find(x => x.id === id); if (!b) return;
-  marcarLeitora(id);
-  let o = $('#lv-ov');
-  if (!o) { o = document.createElement('div'); o.id = 'lv-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); document.body.appendChild(o); }
-  o.style.cssText = 'position:fixed;inset:0;z-index:80;background:#f3ede6;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 14px 20px';
-  o.hidden = false; document.body.style.overflow = 'hidden'; cv = null;
-  o.innerHTML = `<div style="max-width:720px;margin:0 auto"><div class="row sp"><button class="oval" id="am-x">fechar</button><span class="mono">${esc(b.titulo)} · amostra grátis</span></div>
-  <div id="am-v" style="height:calc(100vh - 210px);min-height:380px;margin-top:12px;background:#fff;border-radius:10px;overflow:hidden;display:grid;place-items:center"><p class="note">Abrindo as primeiras páginas...</p></div>
-  <div style="font-size:11px;color:var(--mut);margin-top:6px">amostra oficial · Google Livros</div>
-  ${ideias(b).length ? `<div class="card row" style="gap:12px;margin-top:12px;padding:14px 16px"><span style="flex:1"><b style="font-weight:600;font-size:14px">Gostou do começo?</b><small style="display:block;font-size:12px;color:var(--mut)">O resumo tem as ${ideias(b).length} ideias principais</small></span><button class="btn m" id="am-res" style="height:38px;font-size:12.5px">Ver resumo</button></div>` : ''}</div>`;
-  $('#am-x').onclick = fecharOv;
-  if ($('#am-res')) $('#am-res').onclick = () => { o.style.cssText = 'position:fixed;inset:0;z-index:80;background:#f6dbe6;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 18px 24px'; abrirCartoes(b.id); };
-  const falhou = () => { const v = $('#am-v'); if (v) { v.style.display = 'grid'; } if (v) v.innerHTML = `<p class="note" style="padding:20px;text-align:center">A editora não liberou a amostra deste livro agora.${ideias(b).length ? ' O resumo em cartões continua aqui pra você.' : ''}</p>`; };
-  try {
-    await gbApi();
-    const box = $('#am-v'); if (!box) return;
-    box.innerHTML = ''; box.style.display = 'block';
-    let fim = false; const ok = () => { fim = true; }, nao = () => { fim = true; falhou(); };
-    const v = new google.books.DefaultViewer(box);
-    const ids = [b.google_id || null, b.isbn ? 'ISBN:' + b.isbn : null].filter(Boolean);
-    v.load(ids.length === 1 ? ids[0] : ids, nao, ok);
-    setTimeout(() => { if (!fim && $('#am-v') === box) nao(); }, 15000);
-  } catch (e) { falhou(); }
-}
-
 document.addEventListener('click', e => {
   const t = e.target;
   const mo = t.closest('[data-mom]'); if (mo && mo.closest('#v-ler')) { lvMom = mo.dataset.mom && mo.dataset.mom !== lvMom ? mo.dataset.mom : null; lvFicha = null; renderLivros(); scrollTo(0, 0); return; }
   const fi = t.closest('#v-ler [data-ficha]'); if (fi) { lvFicha = fi.dataset.ficha; renderLivros(); scrollTo(0, 0); return; }
   const ca = t.closest('[data-cartoes]'); if (ca) { abrirCartoes(ca.dataset.cartoes); return; }
-  const am = t.closest('[data-amostra]'); if (am) { abrirAmostra(am.dataset.amostra); return; }
 });
 addEventListener('hashchange', () => { if ($('#lv-ov') && !$('#lv-ov').hidden) fecharOv(); if (location.hash !== '#ler') { lvMom = null; lvFicha = null; } });
 
@@ -374,7 +339,6 @@ function formLivro() {
   <div class="g2"><label class="fld"><span>Número de páginas</span><input class="inp" id="pf-pag" type="number" min="1" value="${b.paginas || ''}"></label>
   <label class="fld"><span>Link da capa</span><input class="inp" id="pf-capa" value="${esc(b.capa_url)}" placeholder="preenche na busca"></label></div>
   <label class="chk"><input type="checkbox" id="pf-mes" ${b.livro_do_mes ? 'checked' : ''}> Livro do mês (aparece em destaque e no início)</label>
-  <label class="chk"><input type="checkbox" id="pf-amo" ${b.amostra ? 'checked' : ''}> Tem amostra grátis no Google Livros <small style="font-weight:400;color:var(--mut)">(marca sozinho na busca)</small></label>
   </div>
 
   <div class="card" style="margin-top:14px">
@@ -441,7 +405,7 @@ function formLivro() {
       } catch (e) {}
     }
     window._gb = items;
-    $('#gb-res').innerHTML = items.length ? `<div style="max-height:360px;overflow:auto;margin-top:8px">${items.map((v, i) => `<button class="gb" data-gb="${i}">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" referrerpolicy="no-referrer">` : '<i></i>'}<span><b style="font-weight:600">${esc(v.titulo)}</b><small style="display:block;color:var(--mut)">${esc(v.autor)}${v.ano ? ' · ' + esc(v.ano) : ''}${v.paginas ? ' · ' + v.paginas + ' pág.' : ''}${v.amostra ? ' · <b style="color:var(--sage);display:inline">tem amostra</b>' : ''}</small></span></button>`).join('')}</div>`
+    $('#gb-res').innerHTML = items.length ? `<div style="max-height:360px;overflow:auto;margin-top:8px">${items.map((v, i) => `<button class="gb" data-gb="${i}">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" referrerpolicy="no-referrer">` : '<i></i>'}<span><b style="font-weight:600">${esc(v.titulo)}</b><small style="display:block;color:var(--mut)">${esc(v.autor)}${v.ano ? ' · ' + esc(v.ano) : ''}${v.paginas ? ' · ' + v.paginas + ' pág.' : ''}</small></span></button>`).join('')}</div>`
       : '<p class="note">Não achei nada. Tenta pelo ISBN (fica na contracapa ou na página do livro na loja) ou preenche à mão.</p>';
   };
   $('#gb-go').onclick = buscar;
@@ -452,9 +416,8 @@ function formLivro() {
     $('#pf-titulo').value = v.titulo; $('#pf-autor').value = v.autor;
     if (v.paginas) $('#pf-pag').value = v.paginas;
     if (v.capa) { $('#pf-capa').value = v.capa; $('#pf-capa').oninput(); }
-    $('#pf-amo').checked = v.amostra;
     form.isbn = v.isbn; form.google_id = v.gid;
-    $('#gb-res').innerHTML = `<p class="note">Preenchido!${v.amostra ? ' Esse livro tem amostra grátis liberada pela editora.' : ' Esse livro não tem amostra liberada no Google.'}</p>`;
+    $('#gb-res').innerHTML = '<p class="note">Preenchido!</p>';
   };
   $('#pf-save').onclick = async () => {
     const v = id => $(id).value.trim();
@@ -466,7 +429,7 @@ function formLivro() {
     const mes = $('#pf-mes').checked;
     msg('salvando...');
     if (mes) await F().sb.from('livros').update({ livro_do_mes: false }).eq('livro_do_mes', true).neq('id', form.id || '00000000-0000-0000-0000-000000000000');
-    salvar('livros', { titulo: v('#pf-titulo'), autor: v('#pf-autor') || null, paginas: +v('#pf-pag') || null, capa_url: v('#pf-capa') || null, livro_do_mes: mes, amostra: $('#pf-amo').checked, pra_quem: v('#pf-pq') || null, nao_agora: v('#pf-na') || null, momentos: $$('#pf-moms .chip.on').map(x => x.dataset.m).slice(0, 8), ideias: ids, link_kindle: v('#pf-kin') || null, link_compra: v('#pf-buy') || null, link_leitura: v('#pf-lei') || null, isbn: form.isbn || null, google_id: form.google_id || null, publicado: $('#pf-pub').checked }, form.id);
+    salvar('livros', { titulo: v('#pf-titulo'), autor: v('#pf-autor') || null, paginas: +v('#pf-pag') || null, capa_url: v('#pf-capa') || null, livro_do_mes: mes, pra_quem: v('#pf-pq') || null, nao_agora: v('#pf-na') || null, momentos: $$('#pf-moms .chip.on').map(x => x.dataset.m).slice(0, 8), ideias: ids, link_kindle: v('#pf-kin') || null, link_compra: v('#pf-buy') || null, link_leitura: v('#pf-lei') || null, isbn: form.isbn || null, google_id: form.google_id || null, publicado: $('#pf-pub').checked }, form.id);
   };
 }
 
