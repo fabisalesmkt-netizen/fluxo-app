@@ -212,7 +212,11 @@ addEventListener('keydown', e => { if (!cv) return; if (e.key === 'Escape') fech
 
 // amostra oficial do Google Livros
 let gbLoad = null;
-const gbApi = () => gbLoad || (gbLoad = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://www.google.com/books/jsapi.js'; s.onload = () => { try { google.books.load({ language: 'pt-BR' }); google.books.setOnLoadCallback(ok); } catch (e) { no(e); } }; s.onerror = no; document.head.appendChild(s); }));
+const gbApi = () => gbLoad || (gbLoad = new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = 'https://www.google.com/books/jsapi.js';
+  s.onload = () => { try { google.books.load({ language: 'pt-BR' }); } catch (e) { return no(e); } let n = 0; const t = setInterval(() => { if (window.google?.books?.DefaultViewer) { clearInterval(t); ok(); } else if (++n > 60) { clearInterval(t); gbLoad = null; no(new Error('timeout')); } }, 200); };
+  s.onerror = () => { gbLoad = null; no(new Error('load')); }; document.head.appendChild(s);
+}));
 async function abrirAmostra(id) {
   const b = D.livros.find(x => x.id === id); if (!b) return;
   marcarLeitora(id);
