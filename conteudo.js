@@ -230,12 +230,16 @@ async function abrirAmostra(id) {
   ${ideias(b).length ? `<div class="card row" style="gap:12px;margin-top:12px;padding:14px 16px"><span style="flex:1"><b style="font-weight:600;font-size:14px">Gostou do começo?</b><small style="display:block;font-size:12px;color:var(--mut)">O resumo tem as ${ideias(b).length} ideias principais</small></span><button class="btn m" id="am-res" style="height:38px;font-size:12.5px">Ver resumo</button></div>` : ''}</div>`;
   $('#am-x').onclick = fecharOv;
   if ($('#am-res')) $('#am-res').onclick = () => { o.style.cssText = 'position:fixed;inset:0;z-index:80;background:#f6dbe6;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 18px 24px'; abrirCartoes(b.id); };
-  const falhou = () => { const v = $('#am-v'); if (v) v.innerHTML = `<p class="note" style="padding:20px;text-align:center">A editora não liberou a amostra deste livro agora.${ideias(b).length ? ' O resumo em cartões continua aqui pra você.' : ''}</p>`; };
+  const falhou = () => { const v = $('#am-v'); if (v) { v.style.display = 'grid'; } if (v) v.innerHTML = `<p class="note" style="padding:20px;text-align:center">A editora não liberou a amostra deste livro agora.${ideias(b).length ? ' O resumo em cartões continua aqui pra você.' : ''}</p>`; };
   try {
     await gbApi();
-    const v = new google.books.DefaultViewer($('#am-v'));
-    $('#am-v').innerHTML = '';
-    v.load([b.isbn ? 'ISBN:' + b.isbn : null, b.google_id || null].filter(Boolean), falhou);
+    const box = $('#am-v'); if (!box) return;
+    box.innerHTML = ''; box.style.display = 'block';
+    let fim = false; const ok = () => { fim = true; }, nao = () => { fim = true; falhou(); };
+    const v = new google.books.DefaultViewer(box);
+    const ids = [b.google_id || null, b.isbn ? 'ISBN:' + b.isbn : null].filter(Boolean);
+    v.load(ids.length === 1 ? ids[0] : ids, nao, ok);
+    setTimeout(() => { if (!fim && $('#am-v') === box) nao(); }, 15000);
   } catch (e) { falhou(); }
 }
 
