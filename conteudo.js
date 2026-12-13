@@ -7,6 +7,8 @@ const F = () => window.fluxo;
 const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 const httpsOk = u => /^https:\/\/[^\s"'<>]+$/i.test(u || '');
 
+// Chave grátis do Google Books (opcional). Sem ela, a busca usa a cota pública e cai para a Open Library quando lotar.
+const GB_KEY = '';
 const D = { livros: [], praticas: [], playlists: [], desenhos: [], recados: [] };
 const TIPOS = ['Alongamento', 'Mobilidade', 'Caminhada guiada', 'Respiração'];
 const CATS_DES = ['Botânica', 'Mandalas', 'Paisagens minimalistas', 'Cerâmicas e objetos'];
@@ -273,29 +275,35 @@ function formLivro() {
     const q = $('#gb-q').value.trim(); if (!q) return;
     const isbn = q.replace(/[-\s]/g, '');
     $('#gb-res').innerHTML = '<p class="note">Buscando...</p>';
+    const isI = /^(\d{9}[\dXx]|\d{13})$/.test(isbn);
+    let items = [];
     try {
-      const u = `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(/^(\d{9}[\dXx]|\d{13})$/.test(isbn) ? 'isbn:' + isbn : q)}&maxResults=12&printType=books&country=BR`;
+      const u = `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(isI ? 'isbn:' + isbn : q)}&maxResults=12&printType=books&country=BR${GB_KEY ? '&key=' + GB_KEY : ''}`;
       const r = await fetch(u); const j = await r.json();
-      if (!r.ok) throw new Error(j.error?.message || r.status);
-      const items = j.items || [];
-      window._gb = items;
-      $('#gb-res').innerHTML = items.length ? `<div style="max-height:360px;overflow:auto;margin-top:8px">${items.map((it, i) => { const v = it.volumeInfo || {}; const th = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || '').replace(/^http:/, 'https:'); return `<button class="gb" data-gb="${i}">${th ? `<img src="${esc(th)}" alt="" referrerpolicy="no-referrer">` : '<i></i>'}<span><b style="font-weight:600">${esc(v.title)}${v.subtitle ? ': ' + esc(v.subtitle) : ''}</b><small style="display:block;color:var(--mut)">${esc((v.authors || []).join(', '))}${v.publishedDate ? ' · ' + esc(v.publishedDate.slice(0, 4)) : ''}${v.pageCount ? ' · ' + v.pageCount + ' pág.' : ''}</small></span></button>`; }).join('')}</div>` : '<p class="note">Não achei nada. Tenta pelo ISBN (fica na contracapa ou na página do livro na loja).</p>';
-    } catch (e) { $('#gb-res').innerHTML = `<p class="note">A busca não respondeu agora (${esc(e.message)}). Tenta de novo em alguns segundos ou preenche à mão.</p>`; }
+      if (r.ok) items = (j.items || []).map(it => { const v = it.volumeInfo || {}; const th = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || '').replace(/^http:/, 'https:'); const id = (v.industryIdentifiers || []).find(x => x.type === 'ISBN_13') || (v.industryIdentifiers || [])[0];
+        return { titulo: v.title + (v.subtitle ? ': ' + v.subtitle : ''), autor: (v.authors || []).join(', '), ano: (v.publishedDate || '').slice(0, 4), paginas: v.pageCount || null, thumb: th, capa: th ? th.replace(/&edge=curl/g, '') + '&fife=w600-h900' : '', sinopse: (v.description || '').replace(/<[^>]+>/g, ''), isbn: id ? id.identifier : null, gid: it.id }; });
+    } catch (e) {}
+    if (!items.length) {
+      try {
+        const r = await fetch(`https://openlibrary.org/search.json?${isI ? 'isbn=' + isbn : 'q=' + encodeURIComponent(q)}&limit=12&fields=key,title,subtitle,author_name,cover_i,number_of_pages_median,isbn,first_publish_year`);
+        const j = await r.json();
+        items = (j.docs || []).map(d => ({ titulo: d.title + (d.subtitle ? ': ' + d.subtitle : ''), autor: (d.author_name || []).join(', '), ano: d.first_publish_year ? String(d.first_publish_year) : '', paginas: d.number_of_pages_median || null, thumb: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '', capa: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg` : '', sinopse: '', isbn: (d.isbn || []).find(x => x.length === 13) || (d.isbn || [])[0] || null, gid: null }));
+      } catch (e) {}
+    }
+    window._gb = items;
+    $('#gb-res').innerHTML = items.length ? `<div style="max-height:360px;overflow:auto;margin-top:8px">${items.map((v, i) => `<button class="gb" data-gb="${i}">${v.thumb ? `<img src="${esc(v.thumb)}" alt="" referrerpolicy="no-referrer">` : '<i></i>'}<span><b style="font-weight:600">${esc(v.titulo)}</b><small style="display:block;color:var(--mut)">${esc(v.autor)}${v.ano ? ' · ' + esc(v.ano) : ''}${v.paginas ? ' · ' + v.paginas + ' pág.' : ''}</small></span></button>`).join('')}</div>`
+      : '<p class="note">Não achei nada. Tenta pelo ISBN (fica na contracapa ou na página do livro na loja) ou preenche à mão.</p>';
   };
   $('#gb-go').onclick = buscar;
   $('#gb-q').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); buscar(); } };
   $('#gb-res').onclick = e => {
     const t = e.target.closest('[data-gb]'); if (!t) return;
-    const it = window._gb[+t.dataset.gb], v = it.volumeInfo || {};
-    const th = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || '').replace(/^http:/, 'https:');
-    const big = th ? th.replace(/&edge=curl/g, '').replace(/&zoom=\d/, '&zoom=1') + '&fife=w600-h900' : '';
-    $('#pf-titulo').value = v.title + (v.subtitle ? ': ' + v.subtitle : '');
-    $('#pf-autor').value = (v.authors || []).join(', ');
-    if (v.pageCount) $('#pf-pag').value = v.pageCount;
-    if (big) { $('#pf-capa').value = big; $('#pf-capa').oninput(); }
-    if (!$('#pf-sin').value && v.description) $('#pf-sin').value = v.description.replace(/<[^>]+>/g, '').slice(0, 280).replace(/\s+\S*$/, '') + '...';
-    const isbn = (v.industryIdentifiers || []).find(x => x.type === 'ISBN_13') || (v.industryIdentifiers || [])[0];
-    form.isbn = isbn ? isbn.identifier : null; form.google_id = it.id;
+    const v = window._gb[+t.dataset.gb];
+    $('#pf-titulo').value = v.titulo; $('#pf-autor').value = v.autor;
+    if (v.paginas) $('#pf-pag').value = v.paginas;
+    if (v.capa) { $('#pf-capa').value = v.capa; $('#pf-capa').oninput(); }
+    if (!$('#pf-sin').value && v.sinopse) $('#pf-sin').value = v.sinopse.slice(0, 280).replace(/\s+\S*$/, '') + '...';
+    form.isbn = v.isbn; form.google_id = v.gid;
     $('#gb-res').innerHTML = '<p class="note">Preenchido! Confere a sinopse: ela vem da editora, então vale reescrever do seu jeito.</p>';
   };
   $('#pf-save').onclick = async () => {
