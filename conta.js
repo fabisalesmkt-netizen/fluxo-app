@@ -49,7 +49,9 @@ function clean(html) {
 
 // ---------- conta ----------
 const nome = () => (user?.user_metadata?.nome || user?.email?.split('@')[0] || '').trim();
+let gotAuth = false;
 async function refreshUser(s) {
+  gotAuth = true; const am = $('#au-msg'); if (am && am.dataset.off) { am.textContent = ''; delete am.dataset.off; }
   user = s?.user || null; admin = false;
   lock(!user);
   if (!user) { window.diarioRender && window.diarioRender([]); setMode($('#gate').dataset.m || 'entrar'); return; }
@@ -64,6 +66,12 @@ async function refreshUser(s) {
   if (location.hash === '#painel') drawPanel();
 }
 sb.auth.onAuthStateChange((_e, s) => { setTimeout(() => refreshUser(s), 0); });
+// se o servidor não responder, mostra a tela de entrada com aviso em vez de deixar a página em branco
+setTimeout(() => {
+  if (gotAuth) return;
+  lock(true); setMode('entrar');
+  const am = $('#au-msg'); if (am) { am.textContent = 'Não conseguimos conectar agora. Tente de novo em alguns minutos.'; am.dataset.off = '1'; }
+}, 8000);
 window.fluxo = { sb, clean, get user() { return user; }, get admin() { return admin; }, drawPanel: () => drawPanel() };
 
 const av = $('.top .av');
